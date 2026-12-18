@@ -1,0 +1,11 @@
+53735e3 2026-12-18 Regenerate report (HEAD -> main)
+ed4a508 2026-12-18 Add README run instructions, report generator and submission script
+e4835d6 2026-12-18 Per-case requirement markers, starter-test traceability mapping, final evidence
+dec6e78 2026-12-18 Add order-dependent (flaky) test demonstration and its isolation-based repair
+4b77483 2026-12-18 Add integer-cents tests to kill surviving mutant M15; mutation round 2
+6e3054a 2026-12-18 Add coverage summary tool, mutation runner and round-1 mutation evidence
+a0c81f7 2026-12-18 Fix D3: only PLACED orders may be cancelled
+a5c571b 2026-12-18 Fix D2: allow ordering exactly the available stock
+22946de 2026-12-18 Fix D1: premium 15% discount must apply at exactly 10,000 cents
+078d3af 2026-12-18 Add Phase A test suite derived from EP/BVA, decision tables and state table
+80fdc75 2026-12-18 Initial commit: original starter code (baseline) (tag: baseline)
