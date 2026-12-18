@@ -1,0 +1,293 @@
+....FFF..FF.F.........................F.F...F........................... [ 51%]
+..................F.....F............................F.............      [100%]
+=================================== FAILURES ===================================
+_________ test_stored_total_matches_pricing_rules[5-2000-flags2-9000] __________
+
+shop = <bookstore.orders.Bookstore object at 0x7f9199e90590>, qty = 5
+price = 2000, flags = {'premium': True}, expected_total = 9000
+
+    @pytest.mark.req('OR-7', 'PR-6')
+    @pytest.mark.parametrize('qty, price, flags, expected_total', [
+        (1, 1, {}, 1001),                                          # minimum valid values
+        (3, 1000, {'coupon': True, 'express': True}, 4350),
+        (5, 2000, {'premium': True}, 9000),                        # subtotal 10,000 -> 15%
+        (10, 1500, {}, 15000),                                     # free shipping
+        (4, 2500, {'premium': True, 'coupon': True}, 9000),
+    ])
+    def test_stored_total_matches_pricing_rules(shop, qty, price, flags, expected_total):
+        shop.place('O1', 'BOOK', qty, price, **flags)
+>       assert shop.orders['O1']['total'] == expected_total
+E       assert 9500 == 9000
+
+tests/test_orders.py:52: AssertionError
+________ test_stored_total_matches_pricing_rules[10-1500-flags3-15000] _________
+
+shop = <bookstore.orders.Bookstore object at 0x7f9199e91eb0>, qty = 10
+price = 1500, flags = {}, expected_total = 15000
+
+    @pytest.mark.req('OR-7', 'PR-6')
+    @pytest.mark.parametrize('qty, price, flags, expected_total', [
+        (1, 1, {}, 1001),                                          # minimum valid values
+        (3, 1000, {'coupon': True, 'express': True}, 4350),
+        (5, 2000, {'premium': True}, 9000),                        # subtotal 10,000 -> 15%
+        (10, 1500, {}, 15000),                                     # free shipping
+        (4, 2500, {'premium': True, 'coupon': True}, 9000),
+    ])
+    def test_stored_total_matches_pricing_rules(shop, qty, price, flags, expected_total):
+>       shop.place('O1', 'BOOK', qty, price, **flags)
+
+tests/test_orders.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f9199e91eb0>, order_id = 'O1'
+sku = 'BOOK', quantity = 10, unit_price = 1500, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+_________ test_stored_total_matches_pricing_rules[4-2500-flags4-9000] __________
+
+shop = <bookstore.orders.Bookstore object at 0x7f9199e93500>, qty = 4
+price = 2500, flags = {'coupon': True, 'premium': True}, expected_total = 9000
+
+    @pytest.mark.req('OR-7', 'PR-6')
+    @pytest.mark.parametrize('qty, price, flags, expected_total', [
+        (1, 1, {}, 1001),                                          # minimum valid values
+        (3, 1000, {'coupon': True, 'express': True}, 4350),
+        (5, 2000, {'premium': True}, 9000),                        # subtotal 10,000 -> 15%
+        (10, 1500, {}, 15000),                                     # free shipping
+        (4, 2500, {'premium': True, 'coupon': True}, 9000),
+    ])
+    def test_stored_total_matches_pricing_rules(shop, qty, price, flags, expected_total):
+        shop.place('O1', 'BOOK', qty, price, **flags)
+>       assert shop.orders['O1']['total'] == expected_total
+E       assert 9500 == 9000
+
+tests/test_orders.py:52: AssertionError
+___________ test_quantity_up_to_available_stock_is_accepted[BOOK-10] ___________
+
+shop = <bookstore.orders.Bookstore object at 0x7f9199e92b70>, sku = 'BOOK'
+qty = 10
+
+    @pytest.mark.req('OR-5', 'OR-7')
+    @pytest.mark.parametrize('sku, qty', [('BOOK', 9), ('BOOK', 10), ('PEN', 3), ('PEN', 1)])
+    def test_quantity_up_to_available_stock_is_accepted(shop, sku, qty):
+>       shop.place('O1', sku, qty, 100)
+
+tests/test_orders.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f9199e92b70>, order_id = 'O1'
+sku = 'BOOK', quantity = 10, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+____________ test_quantity_up_to_available_stock_is_accepted[PEN-3] ____________
+
+shop = <bookstore.orders.Bookstore object at 0x7f9199e93560>, sku = 'PEN'
+qty = 3
+
+    @pytest.mark.req('OR-5', 'OR-7')
+    @pytest.mark.parametrize('sku, qty', [('BOOK', 9), ('BOOK', 10), ('PEN', 3), ('PEN', 1)])
+    def test_quantity_up_to_available_stock_is_accepted(shop, sku, qty):
+>       shop.place('O1', sku, qty, 100)
+
+tests/test_orders.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f9199e93560>, order_id = 'O1'
+sku = 'PEN', quantity = 3, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+________ test_ordering_exact_stock_empties_it_and_blocks_further_orders ________
+
+shop = <bookstore.orders.Bookstore object at 0x7f9199e93a70>
+
+    @pytest.mark.req('OR-5')
+    def test_ordering_exact_stock_empties_it_and_blocks_further_orders(shop):
+>       shop.place('O1', 'PEN', 3, 100)
+
+tests/test_orders.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f9199e93a70>, order_id = 'O1'
+sku = 'PEN', quantity = 3, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+___________________ test_restored_stock_can_be_ordered_again ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f9199e9b4d0>
+
+    @pytest.mark.req('LC-3', 'OR-5')
+    def test_restored_stock_can_be_ordered_again(shop):
+>       shop.place('O1', 'PEN', 3, 100)
+
+tests/test_orders.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f9199e9b4d0>, order_id = 'O1'
+sku = 'PEN', quantity = 3, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+__ test_invalid_transition_raises_and_changes_nothing[shipped-cancel-SHIPPED] __
+
+request = <FixtureRequest for <Function test_invalid_transition_raises_and_changes_nothing[shipped-cancel-SHIPPED]>>
+state_fixture = 'shipped', action = 'cancel', status = 'SHIPPED'
+
+    @pytest.mark.req('LC-1', 'LC-4')
+    @pytest.mark.parametrize('state_fixture, action, status', [
+        ('shipped', 'ship', 'SHIPPED'),
+        ('shipped', 'cancel', 'SHIPPED'),
+        ('cancelled', 'ship', 'CANCELLED'),
+        ('cancelled', 'cancel', 'CANCELLED'),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(request, state_fixture, action, status):
+        shop = request.getfixturevalue(state_fixture)
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:185: Failed
+_____________ test_cancelling_shipped_order_does_not_restore_stock _____________
+
+shipped = <bookstore.orders.Bookstore object at 0x7f9199e92a80>
+
+    @pytest.mark.req('LC-2', 'LC-4')
+    def test_cancelling_shipped_order_does_not_restore_stock(shipped):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:201: Failed
+_____________ test_premium_discount_threshold_boundaries[10000-15] _____________
+
+subtotal = 10000, expected = 15
+
+    @pytest.mark.req('PR-2')
+    @pytest.mark.parametrize('subtotal, expected', [
+        (9999, 10),
+        (10000, 15),   # "at least 10,000" -> boundary belongs to the 15% partition
+        (10001, 15),
+    ])
+    def test_premium_discount_threshold_boundaries(subtotal, expected):
+>       assert discount_rate(subtotal, True, False) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests/test_pricing.py:96: AssertionError
+________________ test_premium_and_coupon_do_not_stack[10000-15] ________________
+
+subtotal = 10000, expected = 15
+
+    @pytest.mark.req('PR-3')
+    @pytest.mark.parametrize('subtotal, expected', [(5000, 10), (10000, 15), (20000, 15)])
+    def test_premium_and_coupon_do_not_stack(subtotal, expected):
+>       assert discount_rate(subtotal, True, True) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, True)
+
+tests/test_pricing.py:109: AssertionError
+____________ test_order_total_examples[10000-True-False-False-9000] ____________
+
+subtotal = 10000, premium = True, coupon = False, express = False
+expected = 9000
+
+    @pytest.mark.req('PR-6', 'PR-2', 'PR-3', 'PR-4', 'PR-5')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (0, False, False, False, 1000),
+        (0, True, False, False, 500),
+        (5000, False, False, False, 6000),
+        (5000, False, True, False, 5750),
+        (5000, False, False, True, 6500),
+        (5000, True, True, True, 5000),
+        (9999, True, False, False, 9500),     # 10% of 9,999 = 999.9 -> 999
+        (10000, True, False, False, 9000),    # 15% boundary
+        (10001, True, False, False, 9001),    # 1,500.15 -> 1,500
+        (14999, False, True, True, 15750),    # 749.95 -> 749, express fee
+        (15000, False, False, False, 15000),  # free-shipping boundary
+        (20000, True, True, True, 17000),
+    ], ids=lambda v: str(v))
+    def test_order_total_examples(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 9500 == 9000
+E        +  where 9500 = order_total(10000, True, False, False)
+
+tests/test_pricing.py:164: AssertionError
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+Coverage XML written to file coverage.xml
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[5-2000-flags2-9000]
+FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[10-1500-flags3-15000]
+FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[4-2500-flags4-9000]
+FAILED tests/test_orders.py::test_quantity_up_to_available_stock_is_accepted[BOOK-10]
+FAILED tests/test_orders.py::test_quantity_up_to_available_stock_is_accepted[PEN-3]
+FAILED tests/test_orders.py::test_ordering_exact_stock_empties_it_and_blocks_further_orders
+FAILED tests/test_orders.py::test_restored_stock_can_be_ordered_again - Value...
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[shipped-cancel-SHIPPED]
+FAILED tests/test_orders.py::test_cancelling_shipped_order_does_not_restore_stock
+FAILED tests/test_pricing.py::test_premium_discount_threshold_boundaries[10000-15]
+FAILED tests/test_pricing.py::test_premium_and_coupon_do_not_stack[10000-15]
+FAILED tests/test_pricing.py::test_order_total_examples[10000-True-False-False-9000]
+12 failed, 127 passed in 0.25s
