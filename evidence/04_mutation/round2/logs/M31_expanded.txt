@@ -1,0 +1,76 @@
+....................................F....FFF............................ [ 50%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+___________________ test_cancel_placed_order_restores_stock ____________________
+
+placed = <bookstore.orders.Bookstore object at 0x7f64f666e7b0>
+
+    @pytest.mark.req('LC-1', 'LC-3')
+    def test_cancel_placed_order_restores_stock(placed):
+        placed.cancel('O1')
+>       assert placed.orders['O1']['status'] == 'CANCELLED'
+E       AssertionError: assert 'PLACED' == 'CANCELLED'
+E         
+E         - CANCELLED
+E         + PLACED
+
+tests/test_orders.py:152: AssertionError
+_ test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED] _
+
+request = <FixtureRequest for <Function test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED]>>
+state_fixture = 'cancelled', action = 'ship', status = 'CANCELLED'
+
+    @pytest.mark.req('LC-1', 'LC-4')
+    @pytest.mark.parametrize('state_fixture, action, status', [
+        ('shipped', 'ship', 'SHIPPED'),
+        ('shipped', 'cancel', 'SHIPPED'),
+        ('cancelled', 'ship', 'CANCELLED'),
+        ('cancelled', 'cancel', 'CANCELLED'),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(request, state_fixture, action, status):
+        shop = request.getfixturevalue(state_fixture)
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:185: Failed
+_ test_invalid_transition_raises_and_changes_nothing[cancelled-cancel-CANCELLED] _
+
+request = <FixtureRequest for <Function test_invalid_transition_raises_and_changes_nothing[cancelled-cancel-CANCELLED]>>
+state_fixture = 'cancelled', action = 'cancel', status = 'CANCELLED'
+
+    @pytest.mark.req('LC-1', 'LC-4')
+    @pytest.mark.parametrize('state_fixture, action, status', [
+        ('shipped', 'ship', 'SHIPPED'),
+        ('shipped', 'cancel', 'SHIPPED'),
+        ('cancelled', 'ship', 'CANCELLED'),
+        ('cancelled', 'cancel', 'CANCELLED'),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(request, state_fixture, action, status):
+        shop = request.getfixturevalue(state_fixture)
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:185: Failed
+_____________ test_stock_restored_exactly_once_on_repeated_cancel ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f64f65027b0>
+
+    @pytest.mark.req('LC-3', 'LC-4')
+    def test_stock_restored_exactly_once_on_repeated_cancel(placed):
+        placed.cancel('O1')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:194: Failed
+--------------- generated xml file: /tmp/mut_3_fthcwt/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_cancel_placed_order_restores_stock - Assert...
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED]
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[cancelled-cancel-CANCELLED]
+FAILED tests/test_orders.py::test_stock_restored_exactly_once_on_repeated_cancel
+4 failed, 140 passed in 0.12s

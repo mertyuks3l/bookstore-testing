@@ -1,0 +1,153 @@
+........................................................................ [ 50%]
+..............FF..F.....F...........................FF........F......... [100%]
+=================================== FAILURES ===================================
+______________ test_discount_decision_table[D5-5000-True-True-10] ______________
+
+rule = 'D5', subtotal = 5000, premium = True, coupon = True, expected = 10
+
+    @pytest.mark.req('PR-2', 'PR-3')
+    @pytest.mark.parametrize('rule, subtotal, premium, coupon, expected', [
+        ('D1', 12000, True, True, 15),
+        ('D2', 12000, True, False, 15),
+        ('D3', 12000, False, True, 5),
+        ('D4', 12000, False, False, 0),
+        ('D5', 5000, True, True, 10),
+        ('D6', 5000, True, False, 10),
+        ('D7', 5000, False, True, 5),
+        ('D8', 5000, False, False, 0),
+    ])
+    def test_discount_decision_table(rule, subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected, rule
+E       AssertionError: D5
+E       assert 15 == 10
+E        +  where 15 = discount_rate(5000, True, True)
+
+tests/test_pricing.py:85: AssertionError
+_____________ test_discount_decision_table[D6-5000-True-False-10] ______________
+
+rule = 'D6', subtotal = 5000, premium = True, coupon = False, expected = 10
+
+    @pytest.mark.req('PR-2', 'PR-3')
+    @pytest.mark.parametrize('rule, subtotal, premium, coupon, expected', [
+        ('D1', 12000, True, True, 15),
+        ('D2', 12000, True, False, 15),
+        ('D3', 12000, False, True, 5),
+        ('D4', 12000, False, False, 0),
+        ('D5', 5000, True, True, 10),
+        ('D6', 5000, True, False, 10),
+        ('D7', 5000, False, True, 5),
+        ('D8', 5000, False, False, 0),
+    ])
+    def test_discount_decision_table(rule, subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected, rule
+E       AssertionError: D6
+E       assert 15 == 10
+E        +  where 15 = discount_rate(5000, True, False)
+
+tests/test_pricing.py:85: AssertionError
+_____________ test_premium_discount_threshold_boundaries[9999-10] ______________
+
+subtotal = 9999, expected = 10
+
+    @pytest.mark.req('PR-2')
+    @pytest.mark.parametrize('subtotal, expected', [
+        (9999, 10),
+        (10000, 15),   # "at least 10,000" -> boundary belongs to the 15% partition
+        (10001, 15),
+    ])
+    def test_premium_discount_threshold_boundaries(subtotal, expected):
+>       assert discount_rate(subtotal, True, False) == expected
+E       assert 15 == 10
+E        +  where 15 = discount_rate(9999, True, False)
+
+tests/test_pricing.py:97: AssertionError
+________________ test_premium_and_coupon_do_not_stack[5000-10] _________________
+
+subtotal = 5000, expected = 10
+
+    @pytest.mark.req('PR-3')
+    @pytest.mark.parametrize('subtotal, expected', [(5000, 10), (10000, 15), (20000, 15)])
+    def test_premium_and_coupon_do_not_stack(subtotal, expected):
+>       assert discount_rate(subtotal, True, True) == expected
+E       assert 15 == 10
+E        +  where 15 = discount_rate(5000, True, True)
+
+tests/test_pricing.py:110: AssertionError
+_____________ test_order_total_examples[5000-True-True-True-5000] ______________
+
+subtotal = 5000, premium = True, coupon = True, express = True, expected = 5000
+
+    @pytest.mark.req('PR-6', 'PR-2', 'PR-3', 'PR-4', 'PR-5')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (0, False, False, False, 1000),
+        (0, True, False, False, 500),
+        (5000, False, False, False, 6000),
+        (5000, False, True, False, 5750),
+        (5000, False, False, True, 6500),
+        (5000, True, True, True, 5000),
+        (9999, True, False, False, 9500),     # 10% of 9,999 = 999.9 -> 999
+        (10000, True, False, False, 9000),    # 15% boundary
+        (10001, True, False, False, 9001),    # 1,500.15 -> 1,500
+        (14999, False, True, True, 15750),    # 749.95 -> 749, express fee
+        (15000, False, False, False, 15000),  # free-shipping boundary
+        (20000, True, True, True, 17000),
+    ], ids=lambda v: str(v))
+    def test_order_total_examples(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 4750 == 5000
+E        +  where 4750 = order_total(5000, True, True, True)
+
+tests/test_pricing.py:165: AssertionError
+____________ test_order_total_examples[9999-True-False-False-9500] _____________
+
+subtotal = 9999, premium = True, coupon = False, express = False
+expected = 9500
+
+    @pytest.mark.req('PR-6', 'PR-2', 'PR-3', 'PR-4', 'PR-5')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (0, False, False, False, 1000),
+        (0, True, False, False, 500),
+        (5000, False, False, False, 6000),
+        (5000, False, True, False, 5750),
+        (5000, False, False, True, 6500),
+        (5000, True, True, True, 5000),
+        (9999, True, False, False, 9500),     # 10% of 9,999 = 999.9 -> 999
+        (10000, True, False, False, 9000),    # 15% boundary
+        (10001, True, False, False, 9001),    # 1,500.15 -> 1,500
+        (14999, False, True, True, 15750),    # 749.95 -> 749, express fee
+        (15000, False, False, False, 15000),  # free-shipping boundary
+        (20000, True, True, True, 17000),
+    ], ids=lambda v: str(v))
+    def test_order_total_examples(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 9000 == 9500
+E        +  where 9000 = order_total(9999, True, False, False)
+
+tests/test_pricing.py:165: AssertionError
+__________ test_discount_amount_is_rounded_down[9995-True-True-9496] ___________
+
+subtotal = 9995, premium = True, coupon = True, expected = 9496
+
+    @pytest.mark.req('PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, expected', [
+        (999, False, True, 999 - 49 + 1000),     # 49.95 -> 49
+        (19, False, True, 19 - 0 + 1000),        # 0.95 -> 0
+        (10003, True, False, 10003 - 1500 + 500),  # 1,500.45 -> 1,500
+        (9995, True, True, 9995 - 999 + 500),    # 999.5 -> 999 (not rounded half-up)
+    ])
+    def test_discount_amount_is_rounded_down(subtotal, premium, coupon, expected):
+>       assert order_total(subtotal, premium, coupon, False) == expected
+E       assert 8996 == 9496
+E        +  where 8996 = order_total(9995, True, True, False)
+
+tests/test_pricing.py:176: AssertionError
+--------------- generated xml file: /tmp/mut_1tcly84c/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_discount_decision_table[D5-5000-True-True-10]
+FAILED tests/test_pricing.py::test_discount_decision_table[D6-5000-True-False-10]
+FAILED tests/test_pricing.py::test_premium_discount_threshold_boundaries[9999-10]
+FAILED tests/test_pricing.py::test_premium_and_coupon_do_not_stack[5000-10]
+FAILED tests/test_pricing.py::test_order_total_examples[5000-True-True-True-5000]
+FAILED tests/test_pricing.py::test_order_total_examples[9999-True-False-False-9500]
+FAILED tests/test_pricing.py::test_discount_amount_is_rounded_down[9995-True-True-9496]
+7 failed, 137 passed in 0.13s

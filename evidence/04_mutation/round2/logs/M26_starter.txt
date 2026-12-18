@@ -1,0 +1,15 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_order_reduces_stock ___________________________
+
+    def test_order_reduces_stock():
+        shop = Bookstore({'A': 5})
+        shop.place('O1', 'A', 2, 2000)
+>       assert shop.stock['A'] == 3
+E       assert 7 == 3
+
+tests/test_starter.py:12: AssertionError
+--------------- generated xml file: /tmp/mut_ae3qosii/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_starter.py::test_order_reduces_stock - assert 7 == 3
+1 failed, 1 passed in 0.02s

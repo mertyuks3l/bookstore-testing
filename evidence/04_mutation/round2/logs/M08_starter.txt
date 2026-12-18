@@ -1,0 +1,3 @@
+..                                                                       [100%]
+--------------- generated xml file: /tmp/mut_e9skk5yp/junit.xml ----------------
+2 passed in 0.01s

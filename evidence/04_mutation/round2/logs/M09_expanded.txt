@@ -1,0 +1,62 @@
+..........................................................F.F.F.F....... [ 50%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+_________ test_shipping_fee_rejects_negative_subtotal[False-False--1] __________
+
+subtotal = -1, premium = False, express = False
+
+    @pytest.mark.req('PR-1')
+    @pytest.mark.parametrize('subtotal', [-1, -20000])
+    @pytest.mark.parametrize('premium, express', FLAGS)
+    def test_shipping_fee_rejects_negative_subtotal(subtotal, premium, express):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pricing.py:36: Failed
+__________ test_shipping_fee_rejects_negative_subtotal[False-True--1] __________
+
+subtotal = -1, premium = False, express = True
+
+    @pytest.mark.req('PR-1')
+    @pytest.mark.parametrize('subtotal', [-1, -20000])
+    @pytest.mark.parametrize('premium, express', FLAGS)
+    def test_shipping_fee_rejects_negative_subtotal(subtotal, premium, express):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pricing.py:36: Failed
+__________ test_shipping_fee_rejects_negative_subtotal[True-False--1] __________
+
+subtotal = -1, premium = True, express = False
+
+    @pytest.mark.req('PR-1')
+    @pytest.mark.parametrize('subtotal', [-1, -20000])
+    @pytest.mark.parametrize('premium, express', FLAGS)
+    def test_shipping_fee_rejects_negative_subtotal(subtotal, premium, express):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pricing.py:36: Failed
+__________ test_shipping_fee_rejects_negative_subtotal[True-True--1] ___________
+
+subtotal = -1, premium = True, express = True
+
+    @pytest.mark.req('PR-1')
+    @pytest.mark.parametrize('subtotal', [-1, -20000])
+    @pytest.mark.parametrize('premium, express', FLAGS)
+    def test_shipping_fee_rejects_negative_subtotal(subtotal, premium, express):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pricing.py:36: Failed
+--------------- generated xml file: /tmp/mut_o95sx0fl/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[False-False--1]
+FAILED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[False-True--1]
+FAILED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[True-False--1]
+FAILED tests/test_pricing.py::test_shipping_fee_rejects_negative_subtotal[True-True--1]
+4 failed, 140 passed in 0.12s

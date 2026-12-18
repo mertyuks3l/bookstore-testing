@@ -1,0 +1,258 @@
+.................................................F...................... [ 50%]
+.....................................................F.FF..FFFF..FFFFF.. [100%]
+=================================== FAILURES ===================================
+___________________ test_stored_order_total_is_integer_cents ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f69e369f770>
+
+    @pytest.mark.req('PR-0', 'OR-7')
+    def test_stored_order_total_is_integer_cents(shop):
+        shop.place('O1', 'BOOK', 3, 333, coupon=True)   # 5% of 999 = 49.95 -> 49
+>       assert shop.orders['O1']['total'] == 999 - 49 + 1000
+E       assert 1949.05 == ((999 - 49) + 1000)
+
+tests/test_orders.py:227: AssertionError
+____________ test_order_total_examples[9999-True-False-False-9500] _____________
+
+subtotal = 9999, premium = True, coupon = False, express = False
+expected = 9500
+
+    @pytest.mark.req('PR-6', 'PR-2', 'PR-3', 'PR-4', 'PR-5')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (0, False, False, False, 1000),
+        (0, True, False, False, 500),
+        (5000, False, False, False, 6000),
+        (5000, False, True, False, 5750),
+        (5000, False, False, True, 6500),
+        (5000, True, True, True, 5000),
+        (9999, True, False, False, 9500),     # 10% of 9,999 = 999.9 -> 999
+        (10000, True, False, False, 9000),    # 15% boundary
+        (10001, True, False, False, 9001),    # 1,500.15 -> 1,500
+        (14999, False, True, True, 15750),    # 749.95 -> 749, express fee
+        (15000, False, False, False, 15000),  # free-shipping boundary
+        (20000, True, True, True, 17000),
+    ], ids=lambda v: str(v))
+    def test_order_total_examples(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 9499.1 == 9500
+E        +  where 9499.1 = order_total(9999, True, False, False)
+
+tests/test_pricing.py:165: AssertionError
+____________ test_order_total_examples[10001-True-False-False-9001] ____________
+
+subtotal = 10001, premium = True, coupon = False, express = False
+expected = 9001
+
+    @pytest.mark.req('PR-6', 'PR-2', 'PR-3', 'PR-4', 'PR-5')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (0, False, False, False, 1000),
+        (0, True, False, False, 500),
+        (5000, False, False, False, 6000),
+        (5000, False, True, False, 5750),
+        (5000, False, False, True, 6500),
+        (5000, True, True, True, 5000),
+        (9999, True, False, False, 9500),     # 10% of 9,999 = 999.9 -> 999
+        (10000, True, False, False, 9000),    # 15% boundary
+        (10001, True, False, False, 9001),    # 1,500.15 -> 1,500
+        (14999, False, True, True, 15750),    # 749.95 -> 749, express fee
+        (15000, False, False, False, 15000),  # free-shipping boundary
+        (20000, True, True, True, 17000),
+    ], ids=lambda v: str(v))
+    def test_order_total_examples(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 9000.85 == 9001
+E        +  where 9000.85 = order_total(10001, True, False, False)
+
+tests/test_pricing.py:165: AssertionError
+____________ test_order_total_examples[14999-False-True-True-15750] ____________
+
+subtotal = 14999, premium = False, coupon = True, express = True
+expected = 15750
+
+    @pytest.mark.req('PR-6', 'PR-2', 'PR-3', 'PR-4', 'PR-5')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (0, False, False, False, 1000),
+        (0, True, False, False, 500),
+        (5000, False, False, False, 6000),
+        (5000, False, True, False, 5750),
+        (5000, False, False, True, 6500),
+        (5000, True, True, True, 5000),
+        (9999, True, False, False, 9500),     # 10% of 9,999 = 999.9 -> 999
+        (10000, True, False, False, 9000),    # 15% boundary
+        (10001, True, False, False, 9001),    # 1,500.15 -> 1,500
+        (14999, False, True, True, 15750),    # 749.95 -> 749, express fee
+        (15000, False, False, False, 15000),  # free-shipping boundary
+        (20000, True, True, True, 17000),
+    ], ids=lambda v: str(v))
+    def test_order_total_examples(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 15749.05 == 15750
+E        +  where 15749.05 = order_total(14999, False, True, True)
+
+tests/test_pricing.py:165: AssertionError
+__________ test_discount_amount_is_rounded_down[999-False-True-1950] ___________
+
+subtotal = 999, premium = False, coupon = True, expected = 1950
+
+    @pytest.mark.req('PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, expected', [
+        (999, False, True, 999 - 49 + 1000),     # 49.95 -> 49
+        (19, False, True, 19 - 0 + 1000),        # 0.95 -> 0
+        (10003, True, False, 10003 - 1500 + 500),  # 1,500.45 -> 1,500
+        (9995, True, True, 9995 - 999 + 500),    # 999.5 -> 999 (not rounded half-up)
+    ])
+    def test_discount_amount_is_rounded_down(subtotal, premium, coupon, expected):
+>       assert order_total(subtotal, premium, coupon, False) == expected
+E       assert 1949.05 == 1950
+E        +  where 1949.05 = order_total(999, False, True, False)
+
+tests/test_pricing.py:176: AssertionError
+___________ test_discount_amount_is_rounded_down[19-False-True-1019] ___________
+
+subtotal = 19, premium = False, coupon = True, expected = 1019
+
+    @pytest.mark.req('PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, expected', [
+        (999, False, True, 999 - 49 + 1000),     # 49.95 -> 49
+        (19, False, True, 19 - 0 + 1000),        # 0.95 -> 0
+        (10003, True, False, 10003 - 1500 + 500),  # 1,500.45 -> 1,500
+        (9995, True, True, 9995 - 999 + 500),    # 999.5 -> 999 (not rounded half-up)
+    ])
+    def test_discount_amount_is_rounded_down(subtotal, premium, coupon, expected):
+>       assert order_total(subtotal, premium, coupon, False) == expected
+E       assert 1018.05 == 1019
+E        +  where 1018.05 = order_total(19, False, True, False)
+
+tests/test_pricing.py:176: AssertionError
+_________ test_discount_amount_is_rounded_down[10003-True-False-9003] __________
+
+subtotal = 10003, premium = True, coupon = False, expected = 9003
+
+    @pytest.mark.req('PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, expected', [
+        (999, False, True, 999 - 49 + 1000),     # 49.95 -> 49
+        (19, False, True, 19 - 0 + 1000),        # 0.95 -> 0
+        (10003, True, False, 10003 - 1500 + 500),  # 1,500.45 -> 1,500
+        (9995, True, True, 9995 - 999 + 500),    # 999.5 -> 999 (not rounded half-up)
+    ])
+    def test_discount_amount_is_rounded_down(subtotal, premium, coupon, expected):
+>       assert order_total(subtotal, premium, coupon, False) == expected
+E       assert 9002.55 == 9003
+E        +  where 9002.55 = order_total(10003, True, False, False)
+
+tests/test_pricing.py:176: AssertionError
+__________ test_discount_amount_is_rounded_down[9995-True-True-9496] ___________
+
+subtotal = 9995, premium = True, coupon = True, expected = 9496
+
+    @pytest.mark.req('PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, expected', [
+        (999, False, True, 999 - 49 + 1000),     # 49.95 -> 49
+        (19, False, True, 19 - 0 + 1000),        # 0.95 -> 0
+        (10003, True, False, 10003 - 1500 + 500),  # 1,500.45 -> 1,500
+        (9995, True, True, 9995 - 999 + 500),    # 999.5 -> 999 (not rounded half-up)
+    ])
+    def test_discount_amount_is_rounded_down(subtotal, premium, coupon, expected):
+>       assert order_total(subtotal, premium, coupon, False) == expected
+E       assert 9495.5 == 9496
+E        +  where 9495.5 = order_total(9995, True, True, False)
+
+tests/test_pricing.py:176: AssertionError
+__________ test_shipping_charged_just_below_threshold_after_discount ___________
+
+    @pytest.mark.req('PR-6', 'PR-5')
+    def test_shipping_charged_just_below_threshold_after_discount():
+        # 14,999 is below the threshold, so shipping is charged (15% = 2,249.85 -> 2,249).
+>       assert order_total(14999, True, False, False) == 14999 - 2249 + 500
+E       assert 13249.15 == ((14999 - 2249) + 500)
+E        +  where 13249.15 = order_total(14999, True, False, False)
+
+tests/test_pricing.py:191: AssertionError
+____________ test_order_total_is_integer_cents[0-False-False-False] ____________
+
+subtotal = 0, premium = False, coupon = False, express = False
+
+    @pytest.mark.req('PR-0', 'PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express', [
+        (0, False, False, False),
+        (999, False, True, False),
+        (10001, True, False, False),
+        (15000, True, True, True),
+    ])
+    def test_order_total_is_integer_cents(subtotal, premium, coupon, express):
+        total = order_total(subtotal, premium, coupon, express)
+>       assert type(total) is int
+E       AssertionError: assert <class 'float'> is int
+E        +  where <class 'float'> = type(1000.0)
+
+tests/test_pricing.py:207: AssertionError
+___________ test_order_total_is_integer_cents[999-False-True-False] ____________
+
+subtotal = 999, premium = False, coupon = True, express = False
+
+    @pytest.mark.req('PR-0', 'PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express', [
+        (0, False, False, False),
+        (999, False, True, False),
+        (10001, True, False, False),
+        (15000, True, True, True),
+    ])
+    def test_order_total_is_integer_cents(subtotal, premium, coupon, express):
+        total = order_total(subtotal, premium, coupon, express)
+>       assert type(total) is int
+E       AssertionError: assert <class 'float'> is int
+E        +  where <class 'float'> = type(1949.05)
+
+tests/test_pricing.py:207: AssertionError
+__________ test_order_total_is_integer_cents[10001-True-False-False] ___________
+
+subtotal = 10001, premium = True, coupon = False, express = False
+
+    @pytest.mark.req('PR-0', 'PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express', [
+        (0, False, False, False),
+        (999, False, True, False),
+        (10001, True, False, False),
+        (15000, True, True, True),
+    ])
+    def test_order_total_is_integer_cents(subtotal, premium, coupon, express):
+        total = order_total(subtotal, premium, coupon, express)
+>       assert type(total) is int
+E       AssertionError: assert <class 'float'> is int
+E        +  where <class 'float'> = type(9000.85)
+
+tests/test_pricing.py:207: AssertionError
+___________ test_order_total_is_integer_cents[15000-True-True-True] ____________
+
+subtotal = 15000, premium = True, coupon = True, express = True
+
+    @pytest.mark.req('PR-0', 'PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express', [
+        (0, False, False, False),
+        (999, False, True, False),
+        (10001, True, False, False),
+        (15000, True, True, True),
+    ])
+    def test_order_total_is_integer_cents(subtotal, premium, coupon, express):
+        total = order_total(subtotal, premium, coupon, express)
+>       assert type(total) is int
+E       AssertionError: assert <class 'float'> is int
+E        +  where <class 'float'> = type(12750.0)
+
+tests/test_pricing.py:207: AssertionError
+--------------- generated xml file: /tmp/mut_ex6hggsd/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_stored_order_total_is_integer_cents - asser...
+FAILED tests/test_pricing.py::test_order_total_examples[9999-True-False-False-9500]
+FAILED tests/test_pricing.py::test_order_total_examples[10001-True-False-False-9001]
+FAILED tests/test_pricing.py::test_order_total_examples[14999-False-True-True-15750]
+FAILED tests/test_pricing.py::test_discount_amount_is_rounded_down[999-False-True-1950]
+FAILED tests/test_pricing.py::test_discount_amount_is_rounded_down[19-False-True-1019]
+FAILED tests/test_pricing.py::test_discount_amount_is_rounded_down[10003-True-False-9003]
+FAILED tests/test_pricing.py::test_discount_amount_is_rounded_down[9995-True-True-9496]
+FAILED tests/test_pricing.py::test_shipping_charged_just_below_threshold_after_discount
+FAILED tests/test_pricing.py::test_order_total_is_integer_cents[0-False-False-False]
+FAILED tests/test_pricing.py::test_order_total_is_integer_cents[999-False-True-False]
+FAILED tests/test_pricing.py::test_order_total_is_integer_cents[10001-True-False-False]
+FAILED tests/test_pricing.py::test_order_total_is_integer_cents[15000-True-True-True]
+13 failed, 131 passed in 0.14s

@@ -1,0 +1,142 @@
+...F.................................................................... [ 50%]
+.......F.........................F..F..............F....F............... [100%]
+=================================== FAILURES ===================================
+_________ test_stored_total_matches_pricing_rules[3-1000-flags1-4350] __________
+
+shop = <bookstore.orders.Bookstore object at 0x7f197c900560>, qty = 3
+price = 1000, flags = {'coupon': True, 'express': True}, expected_total = 4350
+
+    @pytest.mark.req('OR-7', 'PR-6')
+    @pytest.mark.parametrize('qty, price, flags, expected_total', [
+        (1, 1, {}, 1001),                                          # minimum valid values
+        (3, 1000, {'coupon': True, 'express': True}, 4350),
+        (5, 2000, {'premium': True}, 9000),                        # subtotal 10,000 -> 15%
+        (10, 1500, {}, 15000),                                     # free shipping
+        (4, 2500, {'premium': True, 'coupon': True}, 9000),
+    ])
+    def test_stored_total_matches_pricing_rules(shop, qty, price, flags, expected_total):
+        shop.place('O1', 'BOOK', qty, price, **flags)
+>       assert shop.orders['O1']['total'] == expected_total
+E       assert 3850 == 4350
+
+tests/test_orders.py:52: AssertionError
+___________ test_shipping_fee_accepts_zero_subtotal[False-True-1500] ___________
+
+premium = False, express = True, expected = 1500
+
+    @pytest.mark.req('PR-1', 'PR-5')
+    @pytest.mark.parametrize('premium, express, expected', [
+        (False, False, 1000),
+        (False, True, 1500),
+        (True, False, 500),
+        (True, True, 500),
+    ])
+    def test_shipping_fee_accepts_zero_subtotal(premium, express, expected):
+>       assert shipping_fee(0, premium, express) == expected
+E       assert 1000 == 1500
+E        +  where 1000 = shipping_fee(0, False, True)
+
+tests/test_pricing.py:67: AssertionError
+____________ test_shipping_decision_table[S7-5000-False-True-1500] _____________
+
+rule = 'S7', subtotal = 5000, premium = False, express = True, expected = 1500
+
+    @pytest.mark.req('PR-4', 'PR-5')
+    @pytest.mark.parametrize('rule, subtotal, premium, express, expected', [
+        ('S1', 20000, True, True, 0),
+        ('S2', 20000, True, False, 0),
+        ('S3', 20000, False, True, 0),
+        ('S4', 20000, False, False, 0),
+        ('S5', 5000, True, True, 500),
+        ('S6', 5000, True, False, 500),
+        ('S7', 5000, False, True, 1500),
+        ('S8', 5000, False, False, 1000),
+    ])
+    def test_shipping_decision_table(rule, subtotal, premium, express, expected):
+>       assert shipping_fee(subtotal, premium, express) == expected, rule
+E       AssertionError: S7
+E       assert 1000 == 1500
+E        +  where 1000 = shipping_fee(5000, False, True)
+
+tests/test_pricing.py:129: AssertionError
+_______ test_shipping_threshold_boundaries[14999-False-False-True-1500] ________
+
+subtotal = 14999, free = False, premium = False, express = True
+below_fee = 1500
+
+    @pytest.mark.req('PR-4', 'PR-5')
+    @pytest.mark.parametrize('premium, express, below_fee', [
+        (False, False, 1000),
+        (False, True, 1500),
+        (True, False, 500),
+        (True, True, 500),
+    ])
+    @pytest.mark.parametrize('subtotal, free', [(14999, False), (15000, True), (15001, True)])
+    def test_shipping_threshold_boundaries(subtotal, free, premium, express, below_fee):
+        expected = 0 if free else below_fee
+>       assert shipping_fee(subtotal, premium, express) == expected
+E       assert 1000 == 1500
+E        +  where 1000 = shipping_fee(14999, False, True)
+
+tests/test_pricing.py:144: AssertionError
+____________ test_order_total_examples[5000-False-False-True-6500] _____________
+
+subtotal = 5000, premium = False, coupon = False, express = True
+expected = 6500
+
+    @pytest.mark.req('PR-6', 'PR-2', 'PR-3', 'PR-4', 'PR-5')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (0, False, False, False, 1000),
+        (0, True, False, False, 500),
+        (5000, False, False, False, 6000),
+        (5000, False, True, False, 5750),
+        (5000, False, False, True, 6500),
+        (5000, True, True, True, 5000),
+        (9999, True, False, False, 9500),     # 10% of 9,999 = 999.9 -> 999
+        (10000, True, False, False, 9000),    # 15% boundary
+        (10001, True, False, False, 9001),    # 1,500.15 -> 1,500
+        (14999, False, True, True, 15750),    # 749.95 -> 749, express fee
+        (15000, False, False, False, 15000),  # free-shipping boundary
+        (20000, True, True, True, 17000),
+    ], ids=lambda v: str(v))
+    def test_order_total_examples(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 6000 == 6500
+E        +  where 6000 = order_total(5000, False, False, True)
+
+tests/test_pricing.py:165: AssertionError
+____________ test_order_total_examples[14999-False-True-True-15750] ____________
+
+subtotal = 14999, premium = False, coupon = True, express = True
+expected = 15750
+
+    @pytest.mark.req('PR-6', 'PR-2', 'PR-3', 'PR-4', 'PR-5')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (0, False, False, False, 1000),
+        (0, True, False, False, 500),
+        (5000, False, False, False, 6000),
+        (5000, False, True, False, 5750),
+        (5000, False, False, True, 6500),
+        (5000, True, True, True, 5000),
+        (9999, True, False, False, 9500),     # 10% of 9,999 = 999.9 -> 999
+        (10000, True, False, False, 9000),    # 15% boundary
+        (10001, True, False, False, 9001),    # 1,500.15 -> 1,500
+        (14999, False, True, True, 15750),    # 749.95 -> 749, express fee
+        (15000, False, False, False, 15000),  # free-shipping boundary
+        (20000, True, True, True, 17000),
+    ], ids=lambda v: str(v))
+    def test_order_total_examples(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 15250 == 15750
+E        +  where 15250 = order_total(14999, False, True, True)
+
+tests/test_pricing.py:165: AssertionError
+--------------- generated xml file: /tmp/mut_j5a4z2hj/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[3-1000-flags1-4350]
+FAILED tests/test_pricing.py::test_shipping_fee_accepts_zero_subtotal[False-True-1500]
+FAILED tests/test_pricing.py::test_shipping_decision_table[S7-5000-False-True-1500]
+FAILED tests/test_pricing.py::test_shipping_threshold_boundaries[14999-False-False-True-1500]
+FAILED tests/test_pricing.py::test_order_total_examples[5000-False-False-True-6500]
+FAILED tests/test_pricing.py::test_order_total_examples[14999-False-True-True-15750]
+6 failed, 138 passed in 0.13s

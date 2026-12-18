@@ -1,6 +1,7 @@
 """Pricing tests derived from the Phase A designs (docs/test_design.md).
 
 Requirement IDs (docs/traceability.md):
+  PR-0 monetary values are integer cents
   PR-1 negative subtotal -> ValueError; zero is valid
   PR-2 premium: 15% if subtotal >= 10,000 else 10%
   PR-3 non-premium: 5% with coupon else 0%; premium and coupon do not stack
@@ -188,3 +189,19 @@ def test_shipping_uses_original_subtotal(premium, coupon, expected):
 def test_shipping_charged_just_below_threshold_after_discount():
     # 14,999 is below the threshold, so shipping is charged (15% = 2,249.85 -> 2,249).
     assert order_total(14999, True, False, False) == 14999 - 2249 + 500
+
+
+# --- PR-0: monetary values are integer cents (added after mutation round 1) --
+# Mutant M15 (`// 100` -> `// 100.0`) survived round 1: it yields 1950.0, which
+# compares equal to 1950, so value assertions alone cannot detect it.
+
+@pytest.mark.req('PR-0', 'PR-6')
+@pytest.mark.parametrize('subtotal, premium, coupon, express', [
+    (0, False, False, False),
+    (999, False, True, False),
+    (10001, True, False, False),
+    (15000, True, True, True),
+])
+def test_order_total_is_integer_cents(subtotal, premium, coupon, express):
+    total = order_total(subtotal, premium, coupon, express)
+    assert type(total) is int

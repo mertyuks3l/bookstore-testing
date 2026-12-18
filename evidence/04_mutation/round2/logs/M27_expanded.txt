@@ -1,0 +1,227 @@
+................................F..F...FFF..E........................... [ 50%]
+........................................................................ [100%]
+==================================== ERRORS ====================================
+____ ERROR at setup of test_cancelling_shipped_order_does_not_restore_stock ____
+
+placed = <bookstore.orders.Bookstore object at 0x7f81b3f0b020>
+
+    @pytest.fixture
+    def shipped(placed):
+>       placed.ship('O1')
+
+tests/conftest.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f81b3f0b020>, order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore/orders.py:25: ValueError
+=================================== FAILURES ===================================
+___________ test_duplicate_order_id_rejected_in_every_state[shipped] ___________
+
+request = <FixtureRequest for <Function test_duplicate_order_id_rejected_in_every_state[shipped]>>
+state_fixture = 'shipped'
+
+    @pytest.mark.req('OR-1', 'OR-6')
+    @pytest.mark.parametrize('state_fixture', ['placed', 'shipped', 'cancelled'])
+    def test_duplicate_order_id_rejected_in_every_state(request, state_fixture):
+>       shop = request.getfixturevalue(state_fixture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_orders.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:1128: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:930: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:31: in shipped
+    placed.ship('O1')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f81b407e4e0>, order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore/orders.py:25: ValueError
+____________________________ test_ship_placed_order ____________________________
+
+placed = <bookstore.orders.Bookstore object at 0x7f81b407fbf0>
+
+    @pytest.mark.req('LC-1', 'LC-2')
+    def test_ship_placed_order(placed):
+>       placed.ship('O1')
+
+tests/test_orders.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f81b407fbf0>, order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore/orders.py:25: ValueError
+___ test_invalid_transition_raises_and_changes_nothing[shipped-ship-SHIPPED] ___
+
+request = <FixtureRequest for <Function test_invalid_transition_raises_and_changes_nothing[shipped-ship-SHIPPED]>>
+state_fixture = 'shipped', action = 'ship', status = 'SHIPPED'
+
+    @pytest.mark.req('LC-1', 'LC-4')
+    @pytest.mark.parametrize('state_fixture, action, status', [
+        ('shipped', 'ship', 'SHIPPED'),
+        ('shipped', 'cancel', 'SHIPPED'),
+        ('cancelled', 'ship', 'CANCELLED'),
+        ('cancelled', 'cancel', 'CANCELLED'),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(request, state_fixture, action, status):
+>       shop = request.getfixturevalue(state_fixture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_orders.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:1128: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:930: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:31: in shipped
+    placed.ship('O1')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f81b407eab0>, order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore/orders.py:25: ValueError
+__ test_invalid_transition_raises_and_changes_nothing[shipped-cancel-SHIPPED] __
+
+request = <FixtureRequest for <Function test_invalid_transition_raises_and_changes_nothing[shipped-cancel-SHIPPED]>>
+state_fixture = 'shipped', action = 'cancel', status = 'SHIPPED'
+
+    @pytest.mark.req('LC-1', 'LC-4')
+    @pytest.mark.parametrize('state_fixture, action, status', [
+        ('shipped', 'ship', 'SHIPPED'),
+        ('shipped', 'cancel', 'SHIPPED'),
+        ('cancelled', 'ship', 'CANCELLED'),
+        ('cancelled', 'cancel', 'CANCELLED'),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(request, state_fixture, action, status):
+>       shop = request.getfixturevalue(state_fixture)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_orders.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:1128: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:930: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:31: in shipped
+    placed.ship('O1')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f81b3f09550>, order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore/orders.py:25: ValueError
+_ test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED] _
+
+request = <FixtureRequest for <Function test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED]>>
+state_fixture = 'cancelled', action = 'ship', status = 'CANCELLED'
+
+    @pytest.mark.req('LC-1', 'LC-4')
+    @pytest.mark.parametrize('state_fixture, action, status', [
+        ('shipped', 'ship', 'SHIPPED'),
+        ('shipped', 'cancel', 'SHIPPED'),
+        ('cancelled', 'ship', 'CANCELLED'),
+        ('cancelled', 'cancel', 'CANCELLED'),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(request, state_fixture, action, status):
+        shop = request.getfixturevalue(state_fixture)
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:185: Failed
+--------------- generated xml file: /tmp/mut_xs510b7v/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_duplicate_order_id_rejected_in_every_state[shipped]
+FAILED tests/test_orders.py::test_ship_placed_order - ValueError: invalid tra...
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[shipped-ship-SHIPPED]
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[shipped-cancel-SHIPPED]
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED]
+ERROR tests/test_orders.py::test_cancelling_shipped_order_does_not_restore_stock
+5 failed, 138 passed, 1 error in 0.27s

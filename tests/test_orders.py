@@ -219,3 +219,10 @@ def test_unknown_order_id_raises_key_error(placed, action):
 def test_unknown_order_id_on_empty_shop(shop, action):
     with pytest.raises(KeyError):
         getattr(shop, action)('O1')
+
+
+@pytest.mark.req('PR-0', 'OR-7')
+def test_stored_order_total_is_integer_cents(shop):
+    shop.place('O1', 'BOOK', 3, 333, coupon=True)   # 5% of 999 = 49.95 -> 49
+    assert shop.orders['O1']['total'] == 999 - 49 + 1000
+    assert type(shop.orders['O1']['total']) is int

@@ -1,0 +1,223 @@
+........................................................................ [ 50%]
+..FFFF.........................................FF.................F..... [100%]
+=================================== FAILURES ===================================
+___________ test_discount_rate_accepts_zero_subtotal[False-False-0] ____________
+
+premium = False, coupon = False, expected = 0
+
+    @pytest.mark.req('PR-1', 'PR-2', 'PR-3')
+    @pytest.mark.parametrize('premium, coupon, expected', [
+        (False, False, 0),
+        (False, True, 5),
+        (True, False, 10),
+        (True, True, 10),
+    ])
+    def test_discount_rate_accepts_zero_subtotal(premium, coupon, expected):
+>       assert discount_rate(0, premium, coupon) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = False, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+____________ test_discount_rate_accepts_zero_subtotal[False-True-5] ____________
+
+premium = False, coupon = True, expected = 5
+
+    @pytest.mark.req('PR-1', 'PR-2', 'PR-3')
+    @pytest.mark.parametrize('premium, coupon, expected', [
+        (False, False, 0),
+        (False, True, 5),
+        (True, False, 10),
+        (True, True, 10),
+    ])
+    def test_discount_rate_accepts_zero_subtotal(premium, coupon, expected):
+>       assert discount_rate(0, premium, coupon) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = False, coupon = True
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+___________ test_discount_rate_accepts_zero_subtotal[True-False-10] ____________
+
+premium = True, coupon = False, expected = 10
+
+    @pytest.mark.req('PR-1', 'PR-2', 'PR-3')
+    @pytest.mark.parametrize('premium, coupon, expected', [
+        (False, False, 0),
+        (False, True, 5),
+        (True, False, 10),
+        (True, True, 10),
+    ])
+    def test_discount_rate_accepts_zero_subtotal(premium, coupon, expected):
+>       assert discount_rate(0, premium, coupon) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = True, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+____________ test_discount_rate_accepts_zero_subtotal[True-True-10] ____________
+
+premium = True, coupon = True, expected = 10
+
+    @pytest.mark.req('PR-1', 'PR-2', 'PR-3')
+    @pytest.mark.parametrize('premium, coupon, expected', [
+        (False, False, 0),
+        (False, True, 5),
+        (True, False, 10),
+        (True, True, 10),
+    ])
+    def test_discount_rate_accepts_zero_subtotal(premium, coupon, expected):
+>       assert discount_rate(0, premium, coupon) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = True, coupon = True
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+_____________ test_order_total_examples[0-False-False-False-1000] ______________
+
+subtotal = 0, premium = False, coupon = False, express = False, expected = 1000
+
+    @pytest.mark.req('PR-6', 'PR-2', 'PR-3', 'PR-4', 'PR-5')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (0, False, False, False, 1000),
+        (0, True, False, False, 500),
+        (5000, False, False, False, 6000),
+        (5000, False, True, False, 5750),
+        (5000, False, False, True, 6500),
+        (5000, True, True, True, 5000),
+        (9999, True, False, False, 9500),     # 10% of 9,999 = 999.9 -> 999
+        (10000, True, False, False, 9000),    # 15% boundary
+        (10001, True, False, False, 9001),    # 1,500.15 -> 1,500
+        (14999, False, True, True, 15750),    # 749.95 -> 749, express fee
+        (15000, False, False, False, 15000),  # free-shipping boundary
+        (20000, True, True, True, 17000),
+    ], ids=lambda v: str(v))
+    def test_order_total_examples(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bookstore/pricing.py:26: in order_total
+    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = False, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+______________ test_order_total_examples[0-True-False-False-500] _______________
+
+subtotal = 0, premium = True, coupon = False, express = False, expected = 500
+
+    @pytest.mark.req('PR-6', 'PR-2', 'PR-3', 'PR-4', 'PR-5')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (0, False, False, False, 1000),
+        (0, True, False, False, 500),
+        (5000, False, False, False, 6000),
+        (5000, False, True, False, 5750),
+        (5000, False, False, True, 6500),
+        (5000, True, True, True, 5000),
+        (9999, True, False, False, 9500),     # 10% of 9,999 = 999.9 -> 999
+        (10000, True, False, False, 9000),    # 15% boundary
+        (10001, True, False, False, 9001),    # 1,500.15 -> 1,500
+        (14999, False, True, True, 15750),    # 749.95 -> 749, express fee
+        (15000, False, False, False, 15000),  # free-shipping boundary
+        (20000, True, True, True, 17000),
+    ], ids=lambda v: str(v))
+    def test_order_total_examples(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bookstore/pricing.py:26: in order_total
+    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = True, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+____________ test_order_total_is_integer_cents[0-False-False-False] ____________
+
+subtotal = 0, premium = False, coupon = False, express = False
+
+    @pytest.mark.req('PR-0', 'PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express', [
+        (0, False, False, False),
+        (999, False, True, False),
+        (10001, True, False, False),
+        (15000, True, True, True),
+    ])
+    def test_order_total_is_integer_cents(subtotal, premium, coupon, express):
+>       total = order_total(subtotal, premium, coupon, express)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bookstore/pricing.py:26: in order_total
+    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subtotal = 0, premium = False, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore/pricing.py:3: ValueError
+--------------- generated xml file: /tmp/mut_xtq72d79/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_discount_rate_accepts_zero_subtotal[False-False-0]
+FAILED tests/test_pricing.py::test_discount_rate_accepts_zero_subtotal[False-True-5]
+FAILED tests/test_pricing.py::test_discount_rate_accepts_zero_subtotal[True-False-10]
+FAILED tests/test_pricing.py::test_discount_rate_accepts_zero_subtotal[True-True-10]
+FAILED tests/test_pricing.py::test_order_total_examples[0-False-False-False-1000]
+FAILED tests/test_pricing.py::test_order_total_examples[0-True-False-False-500]
+FAILED tests/test_pricing.py::test_order_total_is_integer_cents[0-False-False-False]
+7 failed, 137 passed in 0.13s

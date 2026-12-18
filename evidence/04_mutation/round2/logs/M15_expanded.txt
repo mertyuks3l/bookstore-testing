@@ -1,0 +1,96 @@
+.................................................F...................... [ 50%]
+..................................................................FFFF.. [100%]
+=================================== FAILURES ===================================
+___________________ test_stored_order_total_is_integer_cents ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f147d717740>
+
+    @pytest.mark.req('PR-0', 'OR-7')
+    def test_stored_order_total_is_integer_cents(shop):
+        shop.place('O1', 'BOOK', 3, 333, coupon=True)   # 5% of 999 = 49.95 -> 49
+        assert shop.orders['O1']['total'] == 999 - 49 + 1000
+>       assert type(shop.orders['O1']['total']) is int
+E       AssertionError: assert <class 'float'> is int
+E        +  where <class 'float'> = type(1950.0)
+
+tests/test_orders.py:228: AssertionError
+____________ test_order_total_is_integer_cents[0-False-False-False] ____________
+
+subtotal = 0, premium = False, coupon = False, express = False
+
+    @pytest.mark.req('PR-0', 'PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express', [
+        (0, False, False, False),
+        (999, False, True, False),
+        (10001, True, False, False),
+        (15000, True, True, True),
+    ])
+    def test_order_total_is_integer_cents(subtotal, premium, coupon, express):
+        total = order_total(subtotal, premium, coupon, express)
+>       assert type(total) is int
+E       AssertionError: assert <class 'float'> is int
+E        +  where <class 'float'> = type(1000.0)
+
+tests/test_pricing.py:207: AssertionError
+___________ test_order_total_is_integer_cents[999-False-True-False] ____________
+
+subtotal = 999, premium = False, coupon = True, express = False
+
+    @pytest.mark.req('PR-0', 'PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express', [
+        (0, False, False, False),
+        (999, False, True, False),
+        (10001, True, False, False),
+        (15000, True, True, True),
+    ])
+    def test_order_total_is_integer_cents(subtotal, premium, coupon, express):
+        total = order_total(subtotal, premium, coupon, express)
+>       assert type(total) is int
+E       AssertionError: assert <class 'float'> is int
+E        +  where <class 'float'> = type(1950.0)
+
+tests/test_pricing.py:207: AssertionError
+__________ test_order_total_is_integer_cents[10001-True-False-False] ___________
+
+subtotal = 10001, premium = True, coupon = False, express = False
+
+    @pytest.mark.req('PR-0', 'PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express', [
+        (0, False, False, False),
+        (999, False, True, False),
+        (10001, True, False, False),
+        (15000, True, True, True),
+    ])
+    def test_order_total_is_integer_cents(subtotal, premium, coupon, express):
+        total = order_total(subtotal, premium, coupon, express)
+>       assert type(total) is int
+E       AssertionError: assert <class 'float'> is int
+E        +  where <class 'float'> = type(9001.0)
+
+tests/test_pricing.py:207: AssertionError
+___________ test_order_total_is_integer_cents[15000-True-True-True] ____________
+
+subtotal = 15000, premium = True, coupon = True, express = True
+
+    @pytest.mark.req('PR-0', 'PR-6')
+    @pytest.mark.parametrize('subtotal, premium, coupon, express', [
+        (0, False, False, False),
+        (999, False, True, False),
+        (10001, True, False, False),
+        (15000, True, True, True),
+    ])
+    def test_order_total_is_integer_cents(subtotal, premium, coupon, express):
+        total = order_total(subtotal, premium, coupon, express)
+>       assert type(total) is int
+E       AssertionError: assert <class 'float'> is int
+E        +  where <class 'float'> = type(12750.0)
+
+tests/test_pricing.py:207: AssertionError
+--------------- generated xml file: /tmp/mut_vknww35p/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_stored_order_total_is_integer_cents - Asser...
+FAILED tests/test_pricing.py::test_order_total_is_integer_cents[0-False-False-False]
+FAILED tests/test_pricing.py::test_order_total_is_integer_cents[999-False-True-False]
+FAILED tests/test_pricing.py::test_order_total_is_integer_cents[10001-True-False-False]
+FAILED tests/test_pricing.py::test_order_total_is_integer_cents[15000-True-True-True]
+5 failed, 139 passed in 0.12s
