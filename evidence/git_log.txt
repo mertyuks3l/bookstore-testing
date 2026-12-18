@@ -1,4 +1,6 @@
-a5c3fc0 2026-12-18 Add CI evidence (three runs) and regenerate report (HEAD -> main, origin/main)
+6b751ad 2026-12-18 Add team names, student IDs and contribution statement; regenerate report (HEAD -> main)
+fcb49e0 2026-12-18 Update git log evidence (origin/main)
+a5c3fc0 2026-12-18 Add CI evidence (three runs) and regenerate report
 179eccc 2026-12-18 Revert "TEMPORARY FAULT (CI demo): premium 15% discount threshold uses '>' again"
 b848b4f 2026-12-18 TEMPORARY FAULT (CI demo): premium 15% discount threshold uses '>' again
 b83d8ab 2026-12-18 Track evidence coverage.xml files; include them in the submission ZIP
