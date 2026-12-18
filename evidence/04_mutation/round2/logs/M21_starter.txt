@@ -9,7 +9,7 @@ ___________________________ test_order_reduces_stock ___________________________
 tests/test_starter.py:11: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fe67433c2f0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f9d3d078a70>, order_id = 'O1'
 sku = 'A', quantity = 2, unit_price = 2000, premium = False, coupon = False
 express = False
 
@@ -20,7 +20,7 @@ express = False
 E           ValueError: duplicate order
 
 bookstore/orders.py:11: ValueError
---------------- generated xml file: /tmp/mut_8e1ybos6/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_ac3oedw0/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_starter.py::test_order_reduces_stock - ValueError: duplicat...
 1 failed, 1 passed in 0.02s

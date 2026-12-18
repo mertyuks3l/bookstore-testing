@@ -3,20 +3,20 @@
 =================================== FAILURES ===================================
 ____ test_invalid_order_is_rejected_without_side_effects[OR-2 unknown SKU] _____
 
-shop = <bookstore.orders.Bookstore object at 0x7f6e5cad0fb0>, sku = 'NOPE'
+shop = <bookstore.orders.Bookstore object at 0x7ff1dea09310>, sku = 'NOPE'
 qty = 1, price = 100
 
-    @pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+    @pytest.mark.req('OR-6')
     @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
     def test_invalid_order_is_rejected_without_side_effects(shop, sku, qty, price):
         before = snapshot(shop)
         with pytest.raises(ValueError):
 >           shop.place('O1', sku, qty, price)
 
-tests/test_orders.py:108: 
+tests/test_orders.py:117: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f6e5cad0fb0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7ff1dea09310>, order_id = 'O1'
 sku = 'NOPE', quantity = 1, unit_price = 100, premium = False, coupon = False
 express = False
 
@@ -33,20 +33,20 @@ E       KeyError: 'NOPE'
 bookstore/orders.py:14: KeyError
 _ test_invalid_order_is_rejected_without_side_effects[OR-2 SKU is case sensitive] _
 
-shop = <bookstore.orders.Bookstore object at 0x7f6e5cad3530>, sku = 'book'
+shop = <bookstore.orders.Bookstore object at 0x7ff1dea0b7a0>, sku = 'book'
 qty = 1, price = 100
 
-    @pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+    @pytest.mark.req('OR-6')
     @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
     def test_invalid_order_is_rejected_without_side_effects(shop, sku, qty, price):
         before = snapshot(shop)
         with pytest.raises(ValueError):
 >           shop.place('O1', sku, qty, price)
 
-tests/test_orders.py:108: 
+tests/test_orders.py:117: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f6e5cad3530>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7ff1dea0b7a0>, order_id = 'O1'
 sku = 'book', quantity = 1, unit_price = 100, premium = False, coupon = False
 express = False
 
@@ -63,10 +63,10 @@ E       KeyError: 'book'
 bookstore/orders.py:14: KeyError
 _____ test_invalid_order_is_rejected_without_side_effects[OR-3 quantity 0] _____
 
-shop = <bookstore.orders.Bookstore object at 0x7f6e5cad3650>, sku = 'BOOK'
+shop = <bookstore.orders.Bookstore object at 0x7ff1dea0a720>, sku = 'BOOK'
 qty = 0, price = 100
 
-    @pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+    @pytest.mark.req('OR-6')
     @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
     def test_invalid_order_is_rejected_without_side_effects(shop, sku, qty, price):
         before = snapshot(shop)
@@ -74,23 +74,23 @@ qty = 0, price = 100
              ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE <class 'ValueError'>
 
-tests/test_orders.py:107: Failed
+tests/test_orders.py:116: Failed
 __ test_invalid_order_after_valid_one_keeps_existing_state[OR-2 unknown SKU] ___
 
-placed = <bookstore.orders.Bookstore object at 0x7f6e5cad18e0>, sku = 'NOPE'
+placed = <bookstore.orders.Bookstore object at 0x7ff1dea0b7d0>, sku = 'NOPE'
 qty = 1, price = 100
 
-    @pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+    @pytest.mark.req('OR-6')
     @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
     def test_invalid_order_after_valid_one_keeps_existing_state(placed, sku, qty, price):
         before = snapshot(placed)
         with pytest.raises(ValueError):
 >           placed.place('O2', sku, qty, price)
 
-tests/test_orders.py:117: 
+tests/test_orders.py:126: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f6e5cad18e0>, order_id = 'O2'
+self = <bookstore.orders.Bookstore object at 0x7ff1dea0b7d0>, order_id = 'O2'
 sku = 'NOPE', quantity = 1, unit_price = 100, premium = False, coupon = False
 express = False
 
@@ -107,20 +107,20 @@ E       KeyError: 'NOPE'
 bookstore/orders.py:14: KeyError
 _ test_invalid_order_after_valid_one_keeps_existing_state[OR-2 SKU is case sensitive] _
 
-placed = <bookstore.orders.Bookstore object at 0x7f6e5cad2f30>, sku = 'book'
+placed = <bookstore.orders.Bookstore object at 0x7ff1de894260>, sku = 'book'
 qty = 1, price = 100
 
-    @pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+    @pytest.mark.req('OR-6')
     @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
     def test_invalid_order_after_valid_one_keeps_existing_state(placed, sku, qty, price):
         before = snapshot(placed)
         with pytest.raises(ValueError):
 >           placed.place('O2', sku, qty, price)
 
-tests/test_orders.py:117: 
+tests/test_orders.py:126: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f6e5cad2f30>, order_id = 'O2'
+self = <bookstore.orders.Bookstore object at 0x7ff1de894260>, order_id = 'O2'
 sku = 'book', quantity = 1, unit_price = 100, premium = False, coupon = False
 express = False
 
@@ -137,10 +137,10 @@ E       KeyError: 'book'
 bookstore/orders.py:14: KeyError
 ___ test_invalid_order_after_valid_one_keeps_existing_state[OR-3 quantity 0] ___
 
-placed = <bookstore.orders.Bookstore object at 0x7f6e5c96fbc0>, sku = 'BOOK'
+placed = <bookstore.orders.Bookstore object at 0x7ff1de894ad0>, sku = 'BOOK'
 qty = 0, price = 100
 
-    @pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+    @pytest.mark.req('OR-6')
     @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
     def test_invalid_order_after_valid_one_keeps_existing_state(placed, sku, qty, price):
         before = snapshot(placed)
@@ -148,8 +148,8 @@ qty = 0, price = 100
              ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE <class 'ValueError'>
 
-tests/test_orders.py:116: Failed
---------------- generated xml file: /tmp/mut_66g_4rf3/junit.xml ----------------
+tests/test_orders.py:125: Failed
+--------------- generated xml file: /tmp/mut_f3bzslbn/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_invalid_order_is_rejected_without_side_effects[OR-2 unknown SKU]
 FAILED tests/test_orders.py::test_invalid_order_is_rejected_without_side_effects[OR-2 SKU is case sensitive]

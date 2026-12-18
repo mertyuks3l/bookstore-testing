@@ -3,7 +3,7 @@
 =================================== FAILURES ===================================
 _________ test_stored_total_matches_pricing_rules[5-2000-flags2-9000] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7f6e555068a0>, qty = 5
+shop = <bookstore.orders.Bookstore object at 0x7f150bcd1010>, qty = 5
 price = 2000, flags = {'premium': True}, expected_total = 9000
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -22,7 +22,7 @@ E       assert 9500 == 9000
 tests/test_orders.py:52: AssertionError
 _________ test_stored_total_matches_pricing_rules[4-2500-flags4-9000] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7f6e555049e0>, qty = 4
+shop = <bookstore.orders.Bookstore object at 0x7f150bcd1c70>, qty = 4
 price = 2500, flags = {'coupon': True, 'premium': True}, expected_total = 9000
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -93,7 +93,7 @@ E       assert 9500 == 9000
 E        +  where 9500 = order_total(10000, True, False, False)
 
 tests/test_pricing.py:165: AssertionError
---------------- generated xml file: /tmp/mut_oqe8o3mi/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_khekgf33/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[5-2000-flags2-9000]
 FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[4-2500-flags4-9000]

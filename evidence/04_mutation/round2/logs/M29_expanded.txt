@@ -12,7 +12,7 @@ state_fixture = 'cancelled'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:124: 
+tests/test_orders.py:133: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -40,7 +40,7 @@ tests/conftest.py:37: in cancelled
     placed.cancel('O1')
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f9f1c33a390>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f02761e3230>, order_id = 'O1'
 
     def cancel(self, order_id):
         order = self.orders[order_id]
@@ -51,16 +51,16 @@ E           ValueError: invalid transition
 bookstore/orders.py:31: ValueError
 ___________________ test_cancel_placed_order_restores_stock ____________________
 
-placed = <bookstore.orders.Bookstore object at 0x7f9f1c33b8c0>
+placed = <bookstore.orders.Bookstore object at 0x7f0276c2a390>
 
     @pytest.mark.req('LC-1', 'LC-3')
     def test_cancel_placed_order_restores_stock(placed):
 >       placed.cancel('O1')
 
-tests/test_orders.py:151: 
+tests/test_orders.py:160: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f9f1c33b8c0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f0276c2a390>, order_id = 'O1'
 
     def cancel(self, order_id):
         order = self.orders[order_id]
@@ -71,7 +71,7 @@ E           ValueError: invalid transition
 bookstore/orders.py:31: ValueError
 ________________ test_cancel_restores_only_that_orders_quantity ________________
 
-shop = <bookstore.orders.Bookstore object at 0x7f9f1c33bd40>
+shop = <bookstore.orders.Bookstore object at 0x7f02761e3620>
 
     @pytest.mark.req('LC-3')
     def test_cancel_restores_only_that_orders_quantity(shop):
@@ -79,10 +79,10 @@ shop = <bookstore.orders.Bookstore object at 0x7f9f1c33bd40>
         shop.place('O2', 'BOOK', 5, 1000)
 >       shop.cancel('O2')
 
-tests/test_orders.py:160: 
+tests/test_orders.py:169: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f9f1c33bd40>, order_id = 'O2'
+self = <bookstore.orders.Bookstore object at 0x7f02761e3620>, order_id = 'O2'
 
     def cancel(self, order_id):
         order = self.orders[order_id]
@@ -93,17 +93,17 @@ E           ValueError: invalid transition
 bookstore/orders.py:31: ValueError
 ___________________ test_restored_stock_can_be_ordered_again ___________________
 
-shop = <bookstore.orders.Bookstore object at 0x7f9f1c33a9f0>
+shop = <bookstore.orders.Bookstore object at 0x7f0276070470>
 
     @pytest.mark.req('LC-3', 'OR-5')
     def test_restored_stock_can_be_ordered_again(shop):
         shop.place('O1', 'PEN', 3, 100)
 >       shop.cancel('O1')
 
-tests/test_orders.py:168: 
+tests/test_orders.py:177: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f9f1c33a9f0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f0276070470>, order_id = 'O1'
 
     def cancel(self, order_id):
         order = self.orders[order_id]
@@ -131,7 +131,7 @@ state_fixture = 'shipped', action = 'cancel', status = 'SHIPPED'
              ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE <class 'ValueError'>
 
-tests/test_orders.py:185: Failed
+tests/test_orders.py:194: Failed
 _ test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED] _
 
 request = <FixtureRequest for <Function test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED]>>
@@ -148,7 +148,7 @@ state_fixture = 'cancelled', action = 'ship', status = 'CANCELLED'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:183: 
+tests/test_orders.py:192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -176,7 +176,7 @@ tests/conftest.py:37: in cancelled
     placed.cancel('O1')
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f9f1c1c1940>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f0276073ce0>, order_id = 'O1'
 
     def cancel(self, order_id):
         order = self.orders[order_id]
@@ -201,7 +201,7 @@ state_fixture = 'cancelled', action = 'cancel', status = 'CANCELLED'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:183: 
+tests/test_orders.py:192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -229,7 +229,7 @@ tests/conftest.py:37: in cancelled
     placed.cancel('O1')
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f9f1c1c1730>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f0276073380>, order_id = 'O1'
 
     def cancel(self, order_id):
         order = self.orders[order_id]
@@ -240,16 +240,16 @@ E           ValueError: invalid transition
 bookstore/orders.py:31: ValueError
 _____________ test_stock_restored_exactly_once_on_repeated_cancel ______________
 
-placed = <bookstore.orders.Bookstore object at 0x7f9f1c33a390>
+placed = <bookstore.orders.Bookstore object at 0x7f0276073860>
 
     @pytest.mark.req('LC-3', 'LC-4')
     def test_stock_restored_exactly_once_on_repeated_cancel(placed):
 >       placed.cancel('O1')
 
-tests/test_orders.py:193: 
+tests/test_orders.py:202: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f9f1c33a390>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f0276073860>, order_id = 'O1'
 
     def cancel(self, order_id):
         order = self.orders[order_id]
@@ -260,7 +260,7 @@ E           ValueError: invalid transition
 bookstore/orders.py:31: ValueError
 _____________ test_cancelling_shipped_order_does_not_restore_stock _____________
 
-shipped = <bookstore.orders.Bookstore object at 0x7f9f1c1c2120>
+shipped = <bookstore.orders.Bookstore object at 0x7f0276070c20>
 
     @pytest.mark.req('LC-2', 'LC-4')
     def test_cancelling_shipped_order_does_not_restore_stock(shipped):
@@ -268,8 +268,8 @@ shipped = <bookstore.orders.Bookstore object at 0x7f9f1c1c2120>
              ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE <class 'ValueError'>
 
-tests/test_orders.py:201: Failed
---------------- generated xml file: /tmp/mut_zvdasojx/junit.xml ----------------
+tests/test_orders.py:210: Failed
+--------------- generated xml file: /tmp/mut_ukuxz9b7/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_duplicate_order_id_rejected_in_every_state[cancelled]
 FAILED tests/test_orders.py::test_cancel_placed_order_restores_stock - ValueE...
@@ -280,4 +280,4 @@ FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[
 FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[cancelled-cancel-CANCELLED]
 FAILED tests/test_orders.py::test_stock_restored_exactly_once_on_repeated_cancel
 FAILED tests/test_orders.py::test_cancelling_shipped_order_does_not_restore_stock
-9 failed, 135 passed in 0.28s
+9 failed, 135 passed in 0.27s

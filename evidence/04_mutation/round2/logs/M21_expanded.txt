@@ -3,7 +3,7 @@ FFFFFFFFFFFFF.........EEEEEEEEEFFF.EEFFFFFFEEEE..F...................... [ 50%]
 ==================================== ERRORS ====================================
 _ ERROR at setup of test_invalid_order_after_valid_one_keeps_existing_state[OR-2 unknown SKU] _
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a41158e0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf67f0b0>
 
     @pytest.fixture
     def placed(shop):
@@ -13,7 +13,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a41158e0>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a41158e0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf67f0b0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -26,7 +26,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _ ERROR at setup of test_invalid_order_after_valid_one_keeps_existing_state[OR-2 SKU is case sensitive] _
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4115bb0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf67d8e0>
 
     @pytest.fixture
     def placed(shop):
@@ -36,7 +36,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a4115bb0>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4115bb0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf67d8e0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -49,7 +49,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _ ERROR at setup of test_invalid_order_after_valid_one_keeps_existing_state[OR-3 quantity 0] _
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a41159a0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf680590>
 
     @pytest.fixture
     def placed(shop):
@@ -59,7 +59,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a41159a0>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a41159a0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf680590>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -72,7 +72,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _ ERROR at setup of test_invalid_order_after_valid_one_keeps_existing_state[OR-3 quantity -1] _
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a41191f0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf6810d0>
 
     @pytest.fixture
     def placed(shop):
@@ -82,7 +82,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a41191f0>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a41191f0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6810d0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -95,7 +95,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _ ERROR at setup of test_invalid_order_after_valid_one_keeps_existing_state[OR-4 unit price 0] _
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4119250>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf681580>
 
     @pytest.fixture
     def placed(shop):
@@ -105,7 +105,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a4119250>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4119250>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf681580>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -118,7 +118,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _ ERROR at setup of test_invalid_order_after_valid_one_keeps_existing_state[OR-4 unit price -1] _
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a411f170>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf686e70>
 
     @pytest.fixture
     def placed(shop):
@@ -128,7 +128,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a411f170>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a411f170>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf686e70>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -141,7 +141,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _ ERROR at setup of test_invalid_order_after_valid_one_keeps_existing_state[OR-5 stock+1] _
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a411f7d0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf75c980>
 
     @pytest.fixture
     def placed(shop):
@@ -151,7 +151,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a411f7d0>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a411f7d0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf75c980>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -164,7 +164,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _ ERROR at setup of test_invalid_order_after_valid_one_keeps_existing_state[OR-5 PEN stock+1] _
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a411e810>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf686a20>
 
     @pytest.fixture
     def placed(shop):
@@ -174,7 +174,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a411e810>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a411e810>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf686a20>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -187,7 +187,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _ ERROR at setup of test_invalid_order_after_valid_one_keeps_existing_state[OR-5 zero stock] _
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4118ce0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf6810d0>
 
     @pytest.fixture
     def placed(shop):
@@ -197,7 +197,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a4118ce0>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4118ce0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6810d0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -210,7 +210,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ___________________ ERROR at setup of test_ship_placed_order ___________________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a428baa0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf7f5970>
 
     @pytest.fixture
     def placed(shop):
@@ -220,7 +220,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a428baa0>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a428baa0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f5970>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -233,7 +233,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 __________ ERROR at setup of test_cancel_placed_order_restores_stock ___________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a42008c0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf75cef0>
 
     @pytest.fixture
     def placed(shop):
@@ -243,7 +243,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a42008c0>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a42008c0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf75cef0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -256,7 +256,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ____ ERROR at setup of test_stock_restored_exactly_once_on_repeated_cancel _____
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a417d700>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf6e4ad0>
 
     @pytest.fixture
     def placed(shop):
@@ -266,7 +266,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a417d700>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a417d700>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6e4ad0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -279,7 +279,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ____ ERROR at setup of test_cancelling_shipped_order_does_not_restore_stock ____
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a417d7f0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf6e72f0>
 
     @pytest.fixture
     def placed(shop):
@@ -289,7 +289,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a417d7f0>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a417d7f0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6e72f0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -302,7 +302,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ________ ERROR at setup of test_unknown_order_id_raises_key_error[ship] ________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a417d4f0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf6e7530>
 
     @pytest.fixture
     def placed(shop):
@@ -312,7 +312,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a417d4f0>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a417d4f0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6e7530>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -325,7 +325,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _______ ERROR at setup of test_unknown_order_id_raises_key_error[cancel] _______
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4180f20>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf6e9f40>
 
     @pytest.fixture
     def placed(shop):
@@ -335,7 +335,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a4180f20>
 tests/conftest.py:25: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4180f20>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6e9f40>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -349,7 +349,7 @@ bookstore/orders.py:11: ValueError
 =================================== FAILURES ===================================
 __________________ test_successful_order_records_placed_order __________________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a439e750>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf628860>
 
     @pytest.mark.req('OR-7')
     def test_successful_order_records_placed_order(shop):
@@ -358,7 +358,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a439e750>
 tests/test_orders.py:29: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a439e750>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf628860>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -371,7 +371,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ______________ test_successful_order_leaves_other_skus_untouched _______________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4349f70>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf7f6600>
 
     @pytest.mark.req('OR-7')
     def test_successful_order_leaves_other_skus_untouched(shop):
@@ -380,7 +380,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a4349f70>
 tests/test_orders.py:37: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4349f70>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f6600>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -393,7 +393,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ___________ test_stored_total_matches_pricing_rules[1-1-flags0-1001] ___________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a428a6f0>, qty = 1, price = 1
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf7f4ec0>, qty = 1, price = 1
 flags = {}, expected_total = 1001
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -410,7 +410,7 @@ flags = {}, expected_total = 1001
 tests/test_orders.py:51: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a428a6f0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f4ec0>, order_id = 'O1'
 sku = 'BOOK', quantity = 1, unit_price = 1, premium = False, coupon = False
 express = False
 
@@ -423,7 +423,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _________ test_stored_total_matches_pricing_rules[3-1000-flags1-4350] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a428b230>, qty = 3
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf7f4ef0>, qty = 3
 price = 1000, flags = {'coupon': True, 'express': True}, expected_total = 4350
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -440,7 +440,7 @@ price = 1000, flags = {'coupon': True, 'express': True}, expected_total = 4350
 tests/test_orders.py:51: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a428b230>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f4ef0>, order_id = 'O1'
 sku = 'BOOK', quantity = 3, unit_price = 1000, premium = False, coupon = True
 express = True
 
@@ -453,7 +453,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _________ test_stored_total_matches_pricing_rules[5-2000-flags2-9000] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a428af00>, qty = 5
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf7f69f0>, qty = 5
 price = 2000, flags = {'premium': True}, expected_total = 9000
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -470,7 +470,7 @@ price = 2000, flags = {'premium': True}, expected_total = 9000
 tests/test_orders.py:51: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a428af00>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f69f0>, order_id = 'O1'
 sku = 'BOOK', quantity = 5, unit_price = 2000, premium = True, coupon = False
 express = False
 
@@ -483,7 +483,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ________ test_stored_total_matches_pricing_rules[10-1500-flags3-15000] _________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a428abd0>, qty = 10
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf7f60f0>, qty = 10
 price = 1500, flags = {}, expected_total = 15000
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -500,7 +500,7 @@ price = 1500, flags = {}, expected_total = 15000
 tests/test_orders.py:51: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a428abd0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f60f0>, order_id = 'O1'
 sku = 'BOOK', quantity = 10, unit_price = 1500, premium = False, coupon = False
 express = False
 
@@ -513,7 +513,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 _________ test_stored_total_matches_pricing_rules[4-2500-flags4-9000] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a428a600>, qty = 4
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf67d7c0>, qty = 4
 price = 2500, flags = {'coupon': True, 'premium': True}, expected_total = 9000
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -530,7 +530,7 @@ price = 2500, flags = {'coupon': True, 'premium': True}, expected_total = 9000
 tests/test_orders.py:51: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a428a600>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf67d7c0>, order_id = 'O1'
 sku = 'BOOK', quantity = 4, unit_price = 2500, premium = True, coupon = True
 express = False
 
@@ -543,7 +543,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ______________ test_consecutive_orders_accumulate_stock_reduction ______________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4117950>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf67c3e0>
 
     @pytest.mark.req('OR-7')
     def test_consecutive_orders_accumulate_stock_reduction(shop):
@@ -552,7 +552,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a4117950>
 tests/test_orders.py:60: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4117950>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf67c3e0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -565,7 +565,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ___________ test_quantity_up_to_available_stock_is_accepted[BOOK-9] ____________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a428b920>, sku = 'BOOK'
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf7f7b30>, sku = 'BOOK'
 qty = 9
 
     @pytest.mark.req('OR-5', 'OR-7')
@@ -576,7 +576,7 @@ qty = 9
 tests/test_orders.py:73: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a428b920>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f7b30>, order_id = 'O1'
 sku = 'BOOK', quantity = 9, unit_price = 100, premium = False, coupon = False
 express = False
 
@@ -589,7 +589,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ___________ test_quantity_up_to_available_stock_is_accepted[BOOK-10] ___________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a428af90>, sku = 'BOOK'
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf7f4ef0>, sku = 'BOOK'
 qty = 10
 
     @pytest.mark.req('OR-5', 'OR-7')
@@ -600,7 +600,7 @@ qty = 10
 tests/test_orders.py:73: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a428af90>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f4ef0>, order_id = 'O1'
 sku = 'BOOK', quantity = 10, unit_price = 100, premium = False, coupon = False
 express = False
 
@@ -613,7 +613,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ____________ test_quantity_up_to_available_stock_is_accepted[PEN-3] ____________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4289280>, sku = 'PEN'
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf7f6720>, sku = 'PEN'
 qty = 3
 
     @pytest.mark.req('OR-5', 'OR-7')
@@ -624,7 +624,7 @@ qty = 3
 tests/test_orders.py:73: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4289280>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f6720>, order_id = 'O1'
 sku = 'PEN', quantity = 3, unit_price = 100, premium = False, coupon = False
 express = False
 
@@ -637,7 +637,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ____________ test_quantity_up_to_available_stock_is_accepted[PEN-1] ____________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4349460>, sku = 'PEN'
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf62a030>, sku = 'PEN'
 qty = 1
 
     @pytest.mark.req('OR-5', 'OR-7')
@@ -648,7 +648,7 @@ qty = 1
 tests/test_orders.py:73: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4349460>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf62a030>, order_id = 'O1'
 sku = 'PEN', quantity = 1, unit_price = 100, premium = False, coupon = False
 express = False
 
@@ -661,7 +661,7 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ________ test_ordering_exact_stock_empties_it_and_blocks_further_orders ________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4117dd0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf67c890>
 
     @pytest.mark.req('OR-5')
     def test_ordering_exact_stock_empties_it_and_blocks_further_orders(shop):
@@ -670,7 +670,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd4a4117dd0>
 tests/test_orders.py:80: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4117dd0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf67c890>, order_id = 'O1'
 sku = 'PEN', quantity = 3, unit_price = 100, premium = False, coupon = False
 express = False
 
@@ -692,7 +692,7 @@ state_fixture = 'placed'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:124: 
+tests/test_orders.py:133: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -720,7 +720,7 @@ tests/conftest.py:25: in placed
     shop.place('O1', 'BOOK', 2, 1000)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4114200>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdfba1a30>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -742,7 +742,7 @@ state_fixture = 'shipped'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:124: 
+tests/test_orders.py:133: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -775,7 +775,7 @@ tests/conftest.py:25: in placed
     shop.place('O1', 'BOOK', 2, 1000)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a41156d0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf67f2c0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -797,7 +797,7 @@ state_fixture = 'cancelled'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:124: 
+tests/test_orders.py:133: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -830,7 +830,7 @@ tests/conftest.py:25: in placed
     shop.place('O1', 'BOOK', 2, 1000)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4119040>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf681640>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -843,16 +843,16 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ________________ test_cancel_restores_only_that_orders_quantity ________________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4203440>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf6e64b0>
 
     @pytest.mark.req('LC-3')
     def test_cancel_restores_only_that_orders_quantity(shop):
 >       shop.place('O1', 'BOOK', 2, 1000)
 
-tests/test_orders.py:158: 
+tests/test_orders.py:167: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4203440>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6e64b0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -865,16 +865,16 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ___________________ test_restored_stock_can_be_ordered_again ___________________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a417e0c0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf6e6630>
 
     @pytest.mark.req('LC-3', 'OR-5')
     def test_restored_stock_can_be_ordered_again(shop):
 >       shop.place('O1', 'PEN', 3, 100)
 
-tests/test_orders.py:167: 
+tests/test_orders.py:176: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a417e0c0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6e6630>, order_id = 'O1'
 sku = 'PEN', quantity = 3, unit_price = 100, premium = False, coupon = False
 express = False
 
@@ -901,7 +901,7 @@ state_fixture = 'shipped', action = 'ship', status = 'SHIPPED'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:183: 
+tests/test_orders.py:192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -934,7 +934,7 @@ tests/conftest.py:25: in placed
     shop.place('O1', 'BOOK', 2, 1000)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4200d70>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f5970>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -961,7 +961,7 @@ state_fixture = 'shipped', action = 'cancel', status = 'SHIPPED'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:183: 
+tests/test_orders.py:192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -994,7 +994,7 @@ tests/conftest.py:25: in placed
     shop.place('O1', 'BOOK', 2, 1000)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4347dd0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf7f65a0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -1021,7 +1021,7 @@ state_fixture = 'cancelled', action = 'ship', status = 'CANCELLED'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:183: 
+tests/test_orders.py:192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -1054,7 +1054,7 @@ tests/conftest.py:25: in placed
     shop.place('O1', 'BOOK', 2, 1000)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4117dd0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf67fd40>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -1081,7 +1081,7 @@ state_fixture = 'cancelled', action = 'cancel', status = 'CANCELLED'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:183: 
+tests/test_orders.py:192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -1114,7 +1114,7 @@ tests/conftest.py:25: in placed
     shop.place('O1', 'BOOK', 2, 1000)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a42c3a40>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6e7bf0>, order_id = 'O1'
 sku = 'BOOK', quantity = 2, unit_price = 1000, premium = False, coupon = False
 express = False
 
@@ -1127,17 +1127,17 @@ E           ValueError: duplicate order
 bookstore/orders.py:11: ValueError
 ___________________ test_stored_order_total_is_integer_cents ___________________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd4a4181dc0>
+shop = <bookstore.orders.Bookstore object at 0x7f1fdf6e8050>
 
     @pytest.mark.req('PR-0', 'OR-7')
     def test_stored_order_total_is_integer_cents(shop):
 >       shop.place('O1', 'BOOK', 3, 333, coupon=True)   # 5% of 999 = 49.95 -> 49
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:226: 
+tests/test_orders.py:235: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4181dc0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6e8050>, order_id = 'O1'
 sku = 'BOOK', quantity = 3, unit_price = 333, premium = False, coupon = True
 express = False
 
@@ -1157,7 +1157,7 @@ ___________________________ test_order_reduces_stock ___________________________
 tests/test_starter.py:11: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7fd4a4162240>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f1fdf6bede0>, order_id = 'O1'
 sku = 'A', quantity = 2, unit_price = 2000, premium = False, coupon = False
 express = False
 
@@ -1168,7 +1168,7 @@ express = False
 E           ValueError: duplicate order
 
 bookstore/orders.py:11: ValueError
---------------- generated xml file: /tmp/mut_8e1ybos6/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_ac3oedw0/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_successful_order_records_placed_order - Val...
 FAILED tests/test_orders.py::test_successful_order_leaves_other_skus_untouched
@@ -1209,4 +1209,4 @@ ERROR tests/test_orders.py::test_stock_restored_exactly_once_on_repeated_cancel
 ERROR tests/test_orders.py::test_cancelling_shipped_order_does_not_restore_stock
 ERROR tests/test_orders.py::test_unknown_order_id_raises_key_error[ship] - Va...
 ERROR tests/test_orders.py::test_unknown_order_id_raises_key_error[cancel] - ...
-24 failed, 105 passed, 15 errors in 0.61s
+24 failed, 105 passed, 15 errors in 0.62s

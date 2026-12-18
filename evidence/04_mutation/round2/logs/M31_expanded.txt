@@ -3,7 +3,7 @@
 =================================== FAILURES ===================================
 ___________________ test_cancel_placed_order_restores_stock ____________________
 
-placed = <bookstore.orders.Bookstore object at 0x7f64f666e7b0>
+placed = <bookstore.orders.Bookstore object at 0x7faa23cea750>
 
     @pytest.mark.req('LC-1', 'LC-3')
     def test_cancel_placed_order_restores_stock(placed):
@@ -14,7 +14,7 @@ E
 E         - CANCELLED
 E         + PLACED
 
-tests/test_orders.py:152: AssertionError
+tests/test_orders.py:161: AssertionError
 _ test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED] _
 
 request = <FixtureRequest for <Function test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED]>>
@@ -34,7 +34,7 @@ state_fixture = 'cancelled', action = 'ship', status = 'CANCELLED'
              ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE <class 'ValueError'>
 
-tests/test_orders.py:185: Failed
+tests/test_orders.py:194: Failed
 _ test_invalid_transition_raises_and_changes_nothing[cancelled-cancel-CANCELLED] _
 
 request = <FixtureRequest for <Function test_invalid_transition_raises_and_changes_nothing[cancelled-cancel-CANCELLED]>>
@@ -54,10 +54,10 @@ state_fixture = 'cancelled', action = 'cancel', status = 'CANCELLED'
              ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE <class 'ValueError'>
 
-tests/test_orders.py:185: Failed
+tests/test_orders.py:194: Failed
 _____________ test_stock_restored_exactly_once_on_repeated_cancel ______________
 
-placed = <bookstore.orders.Bookstore object at 0x7f64f65027b0>
+placed = <bookstore.orders.Bookstore object at 0x7faa23b823c0>
 
     @pytest.mark.req('LC-3', 'LC-4')
     def test_stock_restored_exactly_once_on_repeated_cancel(placed):
@@ -66,8 +66,8 @@ placed = <bookstore.orders.Bookstore object at 0x7f64f65027b0>
              ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE <class 'ValueError'>
 
-tests/test_orders.py:194: Failed
---------------- generated xml file: /tmp/mut_3_fthcwt/junit.xml ----------------
+tests/test_orders.py:203: Failed
+--------------- generated xml file: /tmp/mut_h5lo4s8o/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_cancel_placed_order_restores_stock - Assert...
 FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED]

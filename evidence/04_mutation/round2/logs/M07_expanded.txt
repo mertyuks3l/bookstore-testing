@@ -3,7 +3,7 @@ F..F.F.............................F.............F...................... [ 50%]
 =================================== FAILURES ===================================
 __________________ test_successful_order_records_placed_order __________________
 
-shop = <bookstore.orders.Bookstore object at 0x7f500f305af0>
+shop = <bookstore.orders.Bookstore object at 0x7fd1056c8ef0>
 
     @pytest.mark.req('OR-7')
     def test_successful_order_records_placed_order(shop):
@@ -21,7 +21,7 @@ E         Use -v to get more diff
 tests/test_orders.py:31: AssertionError
 _________ test_stored_total_matches_pricing_rules[3-1000-flags1-4350] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7f500f3040b0>, qty = 3
+shop = <bookstore.orders.Bookstore object at 0x7fd105782150>, qty = 3
 price = 1000, flags = {'coupon': True, 'express': True}, expected_total = 4350
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -40,7 +40,7 @@ E       assert 4500 == 4350
 tests/test_orders.py:52: AssertionError
 ________ test_stored_total_matches_pricing_rules[10-1500-flags3-15000] _________
 
-shop = <bookstore.orders.Bookstore object at 0x7f500f4bcd10>, qty = 10
+shop = <bookstore.orders.Bookstore object at 0x7fd105781dc0>, qty = 10
 price = 1500, flags = {}, expected_total = 15000
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -59,7 +59,7 @@ E       assert 14250 == 15000
 tests/test_orders.py:52: AssertionError
 ____________________________ test_ship_placed_order ____________________________
 
-placed = <bookstore.orders.Bookstore object at 0x7f500f4bea20>
+placed = <bookstore.orders.Bookstore object at 0x7fd105624230>
 
     @pytest.mark.req('LC-1', 'LC-2')
     def test_ship_placed_order(placed):
@@ -69,10 +69,10 @@ placed = <bookstore.orders.Bookstore object at 0x7f500f4bea20>
 >       assert placed.orders['O1']['total'] == 3000
 E       assert 2900 == 3000
 
-tests/test_orders.py:146: AssertionError
+tests/test_orders.py:155: AssertionError
 ___________________ test_stored_order_total_is_integer_cents ___________________
 
-shop = <bookstore.orders.Bookstore object at 0x7f500f35b860>
+shop = <bookstore.orders.Bookstore object at 0x7fd105625be0>
 
     @pytest.mark.req('PR-0', 'OR-7')
     def test_stored_order_total_is_integer_cents(shop):
@@ -80,7 +80,7 @@ shop = <bookstore.orders.Bookstore object at 0x7f500f35b860>
 >       assert shop.orders['O1']['total'] == 999 - 49 + 1000
 E       assert 1999 == ((999 - 49) + 1000)
 
-tests/test_orders.py:227: AssertionError
+tests/test_orders.py:236: AssertionError
 ___________ test_discount_rate_accepts_zero_subtotal[False-False-0] ____________
 
 premium = False, coupon = False, expected = 0
@@ -401,7 +401,7 @@ E       assert 15000 == 14250
 E        +  where 15000 = order_total(15000, False, True, False)
 
 tests/test_pricing.py:185: AssertionError
---------------- generated xml file: /tmp/mut_ip67ffeb/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_b9yop8i_/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_successful_order_records_placed_order - Ass...
 FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[3-1000-flags1-4350]
@@ -424,4 +424,4 @@ FAILED tests/test_pricing.py::test_order_total_examples[14999-False-True-True-15
 FAILED tests/test_pricing.py::test_order_total_examples[15000-False-False-False-15000]
 FAILED tests/test_pricing.py::test_discount_amount_is_rounded_down[999-False-True-1950]
 FAILED tests/test_pricing.py::test_shipping_uses_original_subtotal[False-True-14250]
-21 failed, 123 passed in 0.17s
+21 failed, 123 passed in 0.16s

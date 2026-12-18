@@ -3,7 +3,7 @@
 =================================== FAILURES ===================================
 _________ test_stored_total_matches_pricing_rules[3-1000-flags1-4350] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7f197c900560>, qty = 3
+shop = <bookstore.orders.Bookstore object at 0x7f9dad1d1460>, qty = 3
 price = 1000, flags = {'coupon': True, 'express': True}, expected_total = 4350
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -131,7 +131,7 @@ E       assert 15250 == 15750
 E        +  where 15250 = order_total(14999, False, True, True)
 
 tests/test_pricing.py:165: AssertionError
---------------- generated xml file: /tmp/mut_j5a4z2hj/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_22q64_lj/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[3-1000-flags1-4350]
 FAILED tests/test_pricing.py::test_shipping_fee_accepts_zero_subtotal[False-True-1500]

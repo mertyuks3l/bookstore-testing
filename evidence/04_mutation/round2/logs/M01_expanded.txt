@@ -211,7 +211,7 @@ subtotal = 0, premium = False, coupon = False
 E           ValueError: negative subtotal
 
 bookstore/pricing.py:3: ValueError
---------------- generated xml file: /tmp/mut_xtq72d79/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_ti440ecu/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_pricing.py::test_discount_rate_accepts_zero_subtotal[False-False-0]
 FAILED tests/test_pricing.py::test_discount_rate_accepts_zero_subtotal[False-True-5]

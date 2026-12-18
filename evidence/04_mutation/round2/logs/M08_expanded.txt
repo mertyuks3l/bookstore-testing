@@ -3,7 +3,7 @@
 =================================== FAILURES ===================================
 _________ test_stored_total_matches_pricing_rules[3-1000-flags1-4350] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd7370485f0>, qty = 3
+shop = <bookstore.orders.Bookstore object at 0x7fbc6a8dcc50>, qty = 3
 price = 1000, flags = {'coupon': True, 'express': True}, expected_total = 4350
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -22,7 +22,7 @@ E       assert 4500 == 4350
 tests/test_orders.py:52: AssertionError
 ___________________ test_stored_order_total_is_integer_cents ___________________
 
-shop = <bookstore.orders.Bookstore object at 0x7fd7372179b0>
+shop = <bookstore.orders.Bookstore object at 0x7fbc6a930a10>
 
     @pytest.mark.req('PR-0', 'OR-7')
     def test_stored_order_total_is_integer_cents(shop):
@@ -30,7 +30,7 @@ shop = <bookstore.orders.Bookstore object at 0x7fd7372179b0>
 >       assert shop.orders['O1']['total'] == 999 - 49 + 1000
 E       assert 1999 == ((999 - 49) + 1000)
 
-tests/test_orders.py:227: AssertionError
+tests/test_orders.py:236: AssertionError
 ____________ test_discount_rate_accepts_zero_subtotal[False-True-5] ____________
 
 premium = False, coupon = True, expected = 5
@@ -212,7 +212,7 @@ E       assert 15000 == 14250
 E        +  where 15000 = order_total(15000, False, True, False)
 
 tests/test_pricing.py:185: AssertionError
---------------- generated xml file: /tmp/mut_e9skk5yp/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_4hztgyks/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[3-1000-flags1-4350]
 FAILED tests/test_orders.py::test_stored_order_total_is_integer_cents - asser...
@@ -226,4 +226,4 @@ FAILED tests/test_pricing.py::test_order_total_examples[5000-False-True-False-57
 FAILED tests/test_pricing.py::test_order_total_examples[14999-False-True-True-15750]
 FAILED tests/test_pricing.py::test_discount_amount_is_rounded_down[999-False-True-1950]
 FAILED tests/test_pricing.py::test_shipping_uses_original_subtotal[False-True-14250]
-12 failed, 132 passed in 0.14s
+12 failed, 132 passed in 0.15s

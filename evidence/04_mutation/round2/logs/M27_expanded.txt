@@ -3,7 +3,7 @@
 ==================================== ERRORS ====================================
 ____ ERROR at setup of test_cancelling_shipped_order_does_not_restore_stock ____
 
-placed = <bookstore.orders.Bookstore object at 0x7f81b3f0b020>
+placed = <bookstore.orders.Bookstore object at 0x7f208d9a3b90>
 
     @pytest.fixture
     def shipped(placed):
@@ -12,7 +12,7 @@ placed = <bookstore.orders.Bookstore object at 0x7f81b3f0b020>
 tests/conftest.py:31: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f81b3f0b020>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f208d9a3b90>, order_id = 'O1'
 
     def ship(self, order_id):
         order = self.orders[order_id]
@@ -33,7 +33,7 @@ state_fixture = 'shipped'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:124: 
+tests/test_orders.py:133: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -61,7 +61,7 @@ tests/conftest.py:31: in shipped
     placed.ship('O1')
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f81b407e4e0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f208db167b0>, order_id = 'O1'
 
     def ship(self, order_id):
         order = self.orders[order_id]
@@ -72,16 +72,16 @@ E           ValueError: invalid transition
 bookstore/orders.py:25: ValueError
 ____________________________ test_ship_placed_order ____________________________
 
-placed = <bookstore.orders.Bookstore object at 0x7f81b407fbf0>
+placed = <bookstore.orders.Bookstore object at 0x7f208db17020>
 
     @pytest.mark.req('LC-1', 'LC-2')
     def test_ship_placed_order(placed):
 >       placed.ship('O1')
 
-tests/test_orders.py:143: 
+tests/test_orders.py:152: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f81b407fbf0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f208db17020>, order_id = 'O1'
 
     def ship(self, order_id):
         order = self.orders[order_id]
@@ -106,7 +106,7 @@ state_fixture = 'shipped', action = 'ship', status = 'SHIPPED'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:183: 
+tests/test_orders.py:192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -134,7 +134,7 @@ tests/conftest.py:31: in shipped
     placed.ship('O1')
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f81b407eab0>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f208dd02cf0>, order_id = 'O1'
 
     def ship(self, order_id):
         order = self.orders[order_id]
@@ -159,7 +159,7 @@ state_fixture = 'shipped', action = 'cancel', status = 'SHIPPED'
 >       shop = request.getfixturevalue(state_fixture)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_orders.py:183: 
+tests/test_orders.py:192: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /home/mert/school/Software-Testing/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
     fixturedef = self._get_active_fixturedef(argname)
@@ -187,7 +187,7 @@ tests/conftest.py:31: in shipped
     placed.ship('O1')
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <bookstore.orders.Bookstore object at 0x7f81b3f09550>, order_id = 'O1'
+self = <bookstore.orders.Bookstore object at 0x7f208d9a0ef0>, order_id = 'O1'
 
     def ship(self, order_id):
         order = self.orders[order_id]
@@ -215,8 +215,8 @@ state_fixture = 'cancelled', action = 'ship', status = 'CANCELLED'
              ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE <class 'ValueError'>
 
-tests/test_orders.py:185: Failed
---------------- generated xml file: /tmp/mut_xs510b7v/junit.xml ----------------
+tests/test_orders.py:194: Failed
+--------------- generated xml file: /tmp/mut_58p6utd8/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_duplicate_order_id_rejected_in_every_state[shipped]
 FAILED tests/test_orders.py::test_ship_placed_order - ValueError: invalid tra...
@@ -224,4 +224,4 @@ FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[
 FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[shipped-cancel-SHIPPED]
 FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[cancelled-ship-CANCELLED]
 ERROR tests/test_orders.py::test_cancelling_shipped_order_does_not_restore_stock
-5 failed, 138 passed, 1 error in 0.27s
+5 failed, 138 passed, 1 error in 0.26s

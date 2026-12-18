@@ -3,7 +3,7 @@ F....F.............................F.................................... [ 50%]
 =================================== FAILURES ===================================
 __________________ test_successful_order_records_placed_order __________________
 
-shop = <bookstore.orders.Bookstore object at 0x7f6f26fe1850>
+shop = <bookstore.orders.Bookstore object at 0x7f4170c9c980>
 
     @pytest.mark.req('OR-7')
     def test_successful_order_records_placed_order(shop):
@@ -21,7 +21,7 @@ E         Use -v to get more diff
 tests/test_orders.py:31: AssertionError
 ________ test_stored_total_matches_pricing_rules[10-1500-flags3-15000] _________
 
-shop = <bookstore.orders.Bookstore object at 0x7f6f26eed5b0>, qty = 10
+shop = <bookstore.orders.Bookstore object at 0x7f4170c9e2d0>, qty = 10
 price = 1500, flags = {}, expected_total = 15000
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -40,7 +40,7 @@ E       assert 14250 == 15000
 tests/test_orders.py:52: AssertionError
 ____________________________ test_ship_placed_order ____________________________
 
-placed = <bookstore.orders.Bookstore object at 0x7f6f2709e1b0>
+placed = <bookstore.orders.Bookstore object at 0x7f4170c9f860>
 
     @pytest.mark.req('LC-1', 'LC-2')
     def test_ship_placed_order(placed):
@@ -50,8 +50,8 @@ placed = <bookstore.orders.Bookstore object at 0x7f6f2709e1b0>
 >       assert placed.orders['O1']['total'] == 3000
 E       assert 2900 == 3000
 
-tests/test_orders.py:146: AssertionError
---------------- generated xml file: /tmp/mut_citfxho3/junit.xml ----------------
+tests/test_orders.py:155: AssertionError
+--------------- generated xml file: /tmp/mut_95seurjr/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_successful_order_records_placed_order - Ass...
 FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[10-1500-flags3-15000]

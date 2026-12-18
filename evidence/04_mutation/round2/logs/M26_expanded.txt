@@ -3,7 +3,7 @@ F......FFFFFF...............F......FFFF....FF........................... [ 50%]
 =================================== FAILURES ===================================
 __________________ test_successful_order_records_placed_order __________________
 
-shop = <bookstore.orders.Bookstore object at 0x7f01a3351f40>
+shop = <bookstore.orders.Bookstore object at 0x7fa858fd1580>
 
     @pytest.mark.req('OR-7')
     def test_successful_order_records_placed_order(shop):
@@ -14,7 +14,7 @@ E       assert 12 == 8
 tests/test_orders.py:30: AssertionError
 ______________ test_consecutive_orders_accumulate_stock_reduction ______________
 
-shop = <bookstore.orders.Bookstore object at 0x7f01a323e9c0>
+shop = <bookstore.orders.Bookstore object at 0x7fa858fd31d0>
 
     @pytest.mark.req('OR-7')
     def test_consecutive_orders_accumulate_stock_reduction(shop):
@@ -33,7 +33,7 @@ E         Use -v to get more diff
 tests/test_orders.py:63: AssertionError
 ___________ test_quantity_up_to_available_stock_is_accepted[BOOK-9] ____________
 
-shop = <bookstore.orders.Bookstore object at 0x7f01a323cef0>, sku = 'BOOK'
+shop = <bookstore.orders.Bookstore object at 0x7fa858fd1f10>, sku = 'BOOK'
 qty = 9
 
     @pytest.mark.req('OR-5', 'OR-7')
@@ -46,7 +46,7 @@ E       assert 19 == (10 - 9)
 tests/test_orders.py:74: AssertionError
 ___________ test_quantity_up_to_available_stock_is_accepted[BOOK-10] ___________
 
-shop = <bookstore.orders.Bookstore object at 0x7f01a323da90>, sku = 'BOOK'
+shop = <bookstore.orders.Bookstore object at 0x7fa858fd27b0>, sku = 'BOOK'
 qty = 10
 
     @pytest.mark.req('OR-5', 'OR-7')
@@ -59,7 +59,7 @@ E       assert 20 == (10 - 10)
 tests/test_orders.py:74: AssertionError
 ____________ test_quantity_up_to_available_stock_is_accepted[PEN-3] ____________
 
-shop = <bookstore.orders.Bookstore object at 0x7f01a323e360>, sku = 'PEN'
+shop = <bookstore.orders.Bookstore object at 0x7fa858fd31a0>, sku = 'PEN'
 qty = 3
 
     @pytest.mark.req('OR-5', 'OR-7')
@@ -72,7 +72,7 @@ E       assert 6 == (3 - 3)
 tests/test_orders.py:74: AssertionError
 ____________ test_quantity_up_to_available_stock_is_accepted[PEN-1] ____________
 
-shop = <bookstore.orders.Bookstore object at 0x7f01a323f260>, sku = 'PEN'
+shop = <bookstore.orders.Bookstore object at 0x7fa858fd3290>, sku = 'PEN'
 qty = 1
 
     @pytest.mark.req('OR-5', 'OR-7')
@@ -85,7 +85,7 @@ E       assert 4 == (3 - 1)
 tests/test_orders.py:74: AssertionError
 ________ test_ordering_exact_stock_empties_it_and_blocks_further_orders ________
 
-shop = <bookstore.orders.Bookstore object at 0x7f01a323e630>
+shop = <bookstore.orders.Bookstore object at 0x7fa858e69f10>
 
     @pytest.mark.req('OR-5')
     def test_ordering_exact_stock_empties_it_and_blocks_further_orders(shop):
@@ -96,10 +96,10 @@ E       assert 6 == 0
 tests/test_orders.py:81: AssertionError
 ____ test_invalid_order_after_valid_one_keeps_existing_state[OR-5 stock+1] _____
 
-placed = <bookstore.orders.Bookstore object at 0x7f01a30c7d70>, sku = 'BOOK'
+placed = <bookstore.orders.Bookstore object at 0x7fa858e696a0>, sku = 'BOOK'
 qty = 11, price = 100
 
-    @pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+    @pytest.mark.req('OR-6')
     @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
     def test_invalid_order_after_valid_one_keeps_existing_state(placed, sku, qty, price):
         before = snapshot(placed)
@@ -107,10 +107,10 @@ qty = 11, price = 100
              ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE <class 'ValueError'>
 
-tests/test_orders.py:116: Failed
+tests/test_orders.py:125: Failed
 ____________________________ test_ship_placed_order ____________________________
 
-placed = <bookstore.orders.Bookstore object at 0x7f01a323c9e0>
+placed = <bookstore.orders.Bookstore object at 0x7fa858fd1010>
 
     @pytest.mark.req('LC-1', 'LC-2')
     def test_ship_placed_order(placed):
@@ -120,10 +120,10 @@ placed = <bookstore.orders.Bookstore object at 0x7f01a323c9e0>
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       assert 12 == 8
 
-tests/test_orders.py:145: AssertionError
+tests/test_orders.py:154: AssertionError
 ___________________ test_cancel_placed_order_restores_stock ____________________
 
-placed = <bookstore.orders.Bookstore object at 0x7f01a323dbb0>
+placed = <bookstore.orders.Bookstore object at 0x7fa858fd3c20>
 
     @pytest.mark.req('LC-1', 'LC-3')
     def test_cancel_placed_order_restores_stock(placed):
@@ -132,10 +132,10 @@ placed = <bookstore.orders.Bookstore object at 0x7f01a323dbb0>
 >       assert placed.stock['BOOK'] == INITIAL_STOCK['BOOK']
 E       assert 14 == 10
 
-tests/test_orders.py:153: AssertionError
+tests/test_orders.py:162: AssertionError
 ________________ test_cancel_restores_only_that_orders_quantity ________________
 
-shop = <bookstore.orders.Bookstore object at 0x7f01a323ee40>
+shop = <bookstore.orders.Bookstore object at 0x7fa858fd3770>
 
     @pytest.mark.req('LC-3')
     def test_cancel_restores_only_that_orders_quantity(shop):
@@ -145,10 +145,10 @@ shop = <bookstore.orders.Bookstore object at 0x7f01a323ee40>
 >       assert shop.stock['BOOK'] == 8
 E       assert 22 == 8
 
-tests/test_orders.py:161: AssertionError
+tests/test_orders.py:170: AssertionError
 ___________________ test_restored_stock_can_be_ordered_again ___________________
 
-shop = <bookstore.orders.Bookstore object at 0x7f01a32fa270>
+shop = <bookstore.orders.Bookstore object at 0x7fa8591c7e30>
 
     @pytest.mark.req('LC-3', 'OR-5')
     def test_restored_stock_can_be_ordered_again(shop):
@@ -158,10 +158,10 @@ shop = <bookstore.orders.Bookstore object at 0x7f01a32fa270>
 >       assert shop.stock['PEN'] == 0
 E       assert 12 == 0
 
-tests/test_orders.py:170: AssertionError
+tests/test_orders.py:179: AssertionError
 _____________ test_stock_restored_exactly_once_on_repeated_cancel ______________
 
-placed = <bookstore.orders.Bookstore object at 0x7f01a30c4110>
+placed = <bookstore.orders.Bookstore object at 0x7fa858e6ac90>
 
     @pytest.mark.req('LC-3', 'LC-4')
     def test_stock_restored_exactly_once_on_repeated_cancel(placed):
@@ -171,10 +171,10 @@ placed = <bookstore.orders.Bookstore object at 0x7f01a30c4110>
 >       assert placed.stock['BOOK'] == INITIAL_STOCK['BOOK']
 E       assert 14 == 10
 
-tests/test_orders.py:196: AssertionError
+tests/test_orders.py:205: AssertionError
 _____________ test_cancelling_shipped_order_does_not_restore_stock _____________
 
-shipped = <bookstore.orders.Bookstore object at 0x7f01a30c4d70>
+shipped = <bookstore.orders.Bookstore object at 0x7fa858e6ab40>
 
     @pytest.mark.req('LC-2', 'LC-4')
     def test_cancelling_shipped_order_does_not_restore_stock(shipped):
@@ -183,7 +183,7 @@ shipped = <bookstore.orders.Bookstore object at 0x7f01a30c4d70>
 >       assert shipped.stock['BOOK'] == 8
 E       assert 12 == 8
 
-tests/test_orders.py:203: AssertionError
+tests/test_orders.py:212: AssertionError
 ___________________________ test_order_reduces_stock ___________________________
 
     def test_order_reduces_stock():
@@ -193,7 +193,7 @@ ___________________________ test_order_reduces_stock ___________________________
 E       assert 7 == 3
 
 tests/test_starter.py:12: AssertionError
---------------- generated xml file: /tmp/mut_ae3qosii/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_57u4ybbx/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_successful_order_records_placed_order - ass...
 FAILED tests/test_orders.py::test_consecutive_orders_accumulate_stock_reduction

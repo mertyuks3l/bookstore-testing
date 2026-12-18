@@ -88,19 +88,28 @@ def test_ordering_exact_stock_empties_it_and_blocks_further_orders(shop):
 # --- OR-1..OR-6: invalid orders -------------------------------------------------
 
 INVALID_ORDERS = [
-    pytest.param('NOPE', 1, 100, id='OR-2 unknown SKU'),
-    pytest.param('book', 1, 100, id='OR-2 SKU is case sensitive'),
-    pytest.param('BOOK', 0, 100, id='OR-3 quantity 0'),
-    pytest.param('BOOK', -1, 100, id='OR-3 quantity -1'),
-    pytest.param('BOOK', 1, 0, id='OR-4 unit price 0'),
-    pytest.param('BOOK', 1, -1, id='OR-4 unit price -1'),
-    pytest.param('BOOK', 11, 100, id='OR-5 stock+1'),
-    pytest.param('PEN', 4, 100, id='OR-5 PEN stock+1'),
-    pytest.param('EMPTY', 1, 100, id='OR-5 zero stock'),
+    pytest.param('NOPE', 1, 100, id='OR-2 unknown SKU',
+                 marks=pytest.mark.req('OR-2')),
+    pytest.param('book', 1, 100, id='OR-2 SKU is case sensitive',
+                 marks=pytest.mark.req('OR-2')),
+    pytest.param('BOOK', 0, 100, id='OR-3 quantity 0',
+                 marks=pytest.mark.req('OR-3')),
+    pytest.param('BOOK', -1, 100, id='OR-3 quantity -1',
+                 marks=pytest.mark.req('OR-3')),
+    pytest.param('BOOK', 1, 0, id='OR-4 unit price 0',
+                 marks=pytest.mark.req('OR-4')),
+    pytest.param('BOOK', 1, -1, id='OR-4 unit price -1',
+                 marks=pytest.mark.req('OR-4')),
+    pytest.param('BOOK', 11, 100, id='OR-5 stock+1',
+                 marks=pytest.mark.req('OR-5')),
+    pytest.param('PEN', 4, 100, id='OR-5 PEN stock+1',
+                 marks=pytest.mark.req('OR-5')),
+    pytest.param('EMPTY', 1, 100, id='OR-5 zero stock',
+                 marks=pytest.mark.req('OR-5')),
 ]
 
 
-@pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+@pytest.mark.req('OR-6')
 @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
 def test_invalid_order_is_rejected_without_side_effects(shop, sku, qty, price):
     before = snapshot(shop)
@@ -109,7 +118,7 @@ def test_invalid_order_is_rejected_without_side_effects(shop, sku, qty, price):
     assert snapshot(shop) == before
 
 
-@pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+@pytest.mark.req('OR-6')
 @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
 def test_invalid_order_after_valid_one_keeps_existing_state(placed, sku, qty, price):
     before = snapshot(placed)

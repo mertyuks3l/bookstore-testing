@@ -1,0 +1,7 @@
+== evidence/07_final/coverage.xml
+file           stmts  hit    stmt%   br br hit  branch%  combined  missed branch outcomes
+__init__.py        0    0     n/a     0      0     n/a       n/a   
+orders.py         27   27  100.00%   10     10  100.00%   100.00%  
+pricing.py        23   23  100.00%   16     16  100.00%   100.00%  
+TOTAL             50   50  100.00%   26     26  100.00%   100.00%
+

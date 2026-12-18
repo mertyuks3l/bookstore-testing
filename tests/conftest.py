@@ -50,7 +50,15 @@ def pytest_addoption(parser):
                      help='write a CSV mapping each collected test to its requirement IDs')
 
 
+# The starter tests must stay unchanged, so their requirement mapping lives here.
+STARTER_TRACE = {'test_standard_shipping': ('PR-5',),
+                 'test_order_reduces_stock': ('OR-7',)}
+
+
 def pytest_collection_modifyitems(config, items):
+    for item in items:
+        if item.name in STARTER_TRACE and item.module.__name__.endswith('test_starter'):
+            item.add_marker(pytest.mark.req(*STARTER_TRACE[item.name]))
     path = config.getoption('--trace-matrix')
     if not path:
         return

@@ -141,7 +141,7 @@ E       assert 8996 == 9496
 E        +  where 8996 = order_total(9995, True, True, False)
 
 tests/test_pricing.py:176: AssertionError
---------------- generated xml file: /tmp/mut_1tcly84c/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_c2fdnbhk/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_pricing.py::test_discount_decision_table[D5-5000-True-True-10]
 FAILED tests/test_pricing.py::test_discount_decision_table[D6-5000-True-False-10]

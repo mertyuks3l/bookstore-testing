@@ -3,7 +3,7 @@
 =================================== FAILURES ===================================
 _________ test_stored_total_matches_pricing_rules[3-1000-flags1-4350] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7efc894889b0>, qty = 3
+shop = <bookstore.orders.Bookstore object at 0x7f35286b1fd0>, qty = 3
 price = 1000, flags = {'coupon': True, 'express': True}, expected_total = 4350
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -22,7 +22,7 @@ E       assert 4650 == 4350
 tests/test_orders.py:52: AssertionError
 _________ test_stored_total_matches_pricing_rules[5-2000-flags2-9000] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7efc89488a10>, qty = 5
+shop = <bookstore.orders.Bookstore object at 0x7f3528879b20>, qty = 5
 price = 2000, flags = {'premium': True}, expected_total = 9000
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -41,7 +41,7 @@ E       assert 12000 == 9000
 tests/test_orders.py:52: AssertionError
 _________ test_stored_total_matches_pricing_rules[4-2500-flags4-9000] __________
 
-shop = <bookstore.orders.Bookstore object at 0x7efc89659970>, qty = 4
+shop = <bookstore.orders.Bookstore object at 0x7f352887a210>, qty = 4
 price = 2500, flags = {'coupon': True, 'premium': True}, expected_total = 9000
 
     @pytest.mark.req('OR-7', 'PR-6')
@@ -60,7 +60,7 @@ E       assert 12000 == 9000
 tests/test_orders.py:52: AssertionError
 ___________________ test_stored_order_total_is_integer_cents ___________________
 
-shop = <bookstore.orders.Bookstore object at 0x7efc894dce30>
+shop = <bookstore.orders.Bookstore object at 0x7f3528707260>
 
     @pytest.mark.req('PR-0', 'OR-7')
     def test_stored_order_total_is_integer_cents(shop):
@@ -68,7 +68,7 @@ shop = <bookstore.orders.Bookstore object at 0x7efc894dce30>
 >       assert shop.orders['O1']['total'] == 999 - 49 + 1000
 E       assert 2048 == ((999 - 49) + 1000)
 
-tests/test_orders.py:227: AssertionError
+tests/test_orders.py:236: AssertionError
 ____________ test_order_total_examples[5000-False-True-False-5750] _____________
 
 subtotal = 5000, premium = False, coupon = True, express = False
@@ -341,7 +341,7 @@ E       assert 17748 == ((14999 - 2249) + 500)
 E        +  where 17748 = order_total(14999, True, False, False)
 
 tests/test_pricing.py:191: AssertionError
---------------- generated xml file: /tmp/mut_818hvn6n/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_3nl4xrre/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[3-1000-flags1-4350]
 FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[5-2000-flags2-9000]

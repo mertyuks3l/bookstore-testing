@@ -8,7 +8,7 @@ E       assert 500 == 1000
 E        +  where 500 = shipping_fee(5000, False, False)
 
 tests/test_starter.py:6: AssertionError
---------------- generated xml file: /tmp/mut_elxx7870/junit.xml ----------------
+--------------- generated xml file: /tmp/mut_0yfu770f/junit.xml ----------------
 =========================== short test summary info ============================
 FAILED tests/test_starter.py::test_standard_shipping - assert 500 == 1000
 1 failed, 1 passed in 0.02s
