@@ -33,7 +33,7 @@ TEAM = [
     {'name': '[Full name]', 'id': '[Student ID]',
      'contribution': '[Describe this member\'s contribution]'},
 ]
-REPO_URL = '[GitHub repository URL]'
+REPO_URL = 'https://github.com/mertyuks3l/bookstore-testing (private)'
 
 
 # ------------------------------------------------------------------- helpers --
@@ -481,7 +481,12 @@ def build():
         table(doc, ['#', 'Purpose', 'Commit', 'Conclusion', 'Run link', 'Observation'],
               [[i + 1, r['purpose'], r['commit'], r['conclusion'], r['url'], r['notes']] for i, r in enumerate(runs)],
               widths=[0.6, 3.0, 1.6, 1.8, 4.5, 5.0], font=8)
-        para(doc, 'Logs of each run are stored in evidence/08_ci/.')
+        para(doc, 'Full logs of each run are stored in evidence/08_ci/ (downloaded with "gh run view <id> --log"). '
+                  'The fault was injected and removed through ordinary commits (the removal is a "git revert"), '
+                  'so the Git history documents the experiment and the final code equals the code of run 1. '
+                  'Run 2 shows CI acting as a regression safety net: the boundary tests derived in Phase A failed '
+                  'within seconds of the push, naming the requirement-level expectation (15% at 10,000 cents), '
+                  'and the failed job blocked the commit from being considered green.')
     else:
         para(doc, 'NOT YET RECORDED: the three runs (successful run, run with a temporary injected fault, run '
                   'after restoring the code) require pushing the repository to GitHub. Their links and logs '

@@ -1,0 +1,14 @@
+[
+  {"purpose": "Successful run: corrected code and full suite",
+   "commit": "b83d8ab", "conclusion": "success",
+   "url": "https://github.com/mertyuks3l/bookstore-testing/actions/runs/50271738495",
+   "notes": "All steps green; 144 passed; coverage 100% statements and branches; coverage artifact uploaded. Log: run1_success.log"},
+  {"purpose": "Temporary injected fault: pricing.py:4 'subtotal >= 10000' changed to 'subtotal > 10000' (re-introduces D1)",
+   "commit": "b848b4f", "conclusion": "failure",
+   "url": "https://github.com/mertyuks3l/bookstore-testing/actions/runs/50271849707",
+   "notes": "Test step failed: 5 failed, 139 passed (test_premium_discount_threshold_boundaries[10000-15] assert 10 == 15; test_order_total_examples[10000-...] assert 9500 == 9000; 3 more). Upload step still ran (if: always()). Log: run2_injected_fault.log"},
+  {"purpose": "Restored code (git revert of the fault commit)",
+   "commit": "179eccc", "conclusion": "success",
+   "url": "https://github.com/mertyuks3l/bookstore-testing/actions/runs/50272007073",
+   "notes": "144 passed; coverage back to 100%; artifact uploaded. bookstore/ identical to run 1. Log: run3_restored.log"}
+]
