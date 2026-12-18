@@ -30,8 +30,18 @@ from coverage_summary import summarise  # noqa: E402
 # ----------------------------------------------------------------- team data --
 # Fill these in before submission (they are the only hand-written values).
 TEAM = [
-    {'name': '[Full name]', 'id': '[Student ID]',
-     'contribution': '[Describe this member\'s contribution]'},
+    {'name': 'Mert Yüksel', 'id': '220315044',
+     'contribution': 'Pricing module: equivalence partitions, boundary values and the discount and '
+                     'shipping decision tables; implemented tests/test_pricing.py; investigated and '
+                     'fixed defect D1. Measured statement and branch coverage and wrote '
+                     'tools/coverage_summary.py. Set up the GitHub repository and carried out the '
+                     'three CI runs. Assembled the report.'},
+    {'name': 'Rafet Taşkın', 'id': '220315086',
+     'contribution': 'Order module: inventory partitions, stock boundaries and the order-lifecycle '
+                     'state-transition table; implemented tests/test_orders.py and the shared '
+                     'fixtures in tests/conftest.py; investigated and fixed defects D2 and D3. '
+                     'Designed the mutants, ran the mutation experiment and the survivor analysis, '
+                     'and built the flaky-test demonstration.'},
 ]
 REPO_URL = 'https://github.com/mertyuks3l/bookstore-testing (private)'
 
@@ -144,6 +154,8 @@ def build():
     doc.add_heading('Contribution statement', level=2)
     for m in TEAM:
         para(doc, f" {m['contribution']}", f"{m['name']}:")
+    para(doc, 'Both members reviewed each other\'s test designs and tests, agreed the requirement '
+              'traceability, and wrote the conclusion together. Both members understand all tests and results.')
 
     # --- 1 introduction -----------------------------------------------------
     doc.add_heading('1. Scope and approach', level=1)
