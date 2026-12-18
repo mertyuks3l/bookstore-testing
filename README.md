@@ -54,6 +54,7 @@ repaired `flaky_demo/test_repaired_after.py` ten times each in shuffled orders.
 | `flaky_demo/` | flaky-test investigation |
 | `evidence/` | recorded outputs of every experiment, numbered by phase |
 | `report/` | report and the script that builds it from `evidence/` |
+| `tools/make_submission.py` | builds the submission ZIP (excludes venvs, caches, .git) |
 
 ## Git history
 

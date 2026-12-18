@@ -1,4 +1,5 @@
-53735e3 2026-12-18 Regenerate report (HEAD -> main)
+6492849 2026-12-18 Add submission packaging script and git log (HEAD -> main)
+53735e3 2026-12-18 Regenerate report
 ed4a508 2026-12-18 Add README run instructions, report generator and submission script
 e4835d6 2026-12-18 Per-case requirement markers, starter-test traceability mapping, final evidence
 dec6e78 2026-12-18 Add order-dependent (flaky) test demonstration and its isolation-based repair
