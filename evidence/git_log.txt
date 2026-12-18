@@ -1,4 +1,8 @@
-6492849 2026-12-18 Add submission packaging script and git log (HEAD -> main)
+a5c3fc0 2026-12-18 Add CI evidence (three runs) and regenerate report (HEAD -> main, origin/main)
+179eccc 2026-12-18 Revert "TEMPORARY FAULT (CI demo): premium 15% discount threshold uses '>' again"
+b848b4f 2026-12-18 TEMPORARY FAULT (CI demo): premium 15% discount threshold uses '>' again
+b83d8ab 2026-12-18 Track evidence coverage.xml files; include them in the submission ZIP
+6492849 2026-12-18 Add submission packaging script and git log
 53735e3 2026-12-18 Regenerate report
 ed4a508 2026-12-18 Add README run instructions, report generator and submission script
 e4835d6 2026-12-18 Per-case requirement markers, starter-test traceability mapping, final evidence
