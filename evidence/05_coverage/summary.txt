@@ -1,0 +1,28 @@
+== evidence/01_baseline/coverage.xml
+file           stmts  hit    stmt%   br br hit  branch%  combined  missed branch outcomes
+__init__.py        0    0     n/a     0      0     n/a       n/a   
+orders.py         27   15   55.56%   10      3   30.00%    48.65%  10->11 12->13 14->15 24->25,26 30->31,32
+pricing.py        23   15   65.22%   16      8   50.00%    58.97%  2->3 4->5 6->7 8->9 14->15 16->17 18->19 20->21
+TOTAL             50   30   60.00%   26     11   42.31%    53.95%
+
+== evidence/05_coverage/starter_suite_corrected.xml
+file           stmts  hit    stmt%   br br hit  branch%  combined  missed branch outcomes
+__init__.py        0    0     n/a     0      0     n/a       n/a   
+orders.py         27   15   55.56%   10      3   30.00%    48.65%  10->11 12->13 14->15 24->25,26 30->31,32
+pricing.py        23   15   65.22%   16      8   50.00%    58.97%  2->3 4->5 6->7 8->9 14->15 16->17 18->19 20->21
+TOTAL             50   30   60.00%   26     11   42.31%    53.95%
+
+== evidence/02_expanded_vs_original/coverage.xml
+file           stmts  hit    stmt%   br br hit  branch%  combined  missed branch outcomes
+__init__.py        0    0     n/a     0      0     n/a       n/a   
+orders.py         27   27  100.00%   10     10  100.00%   100.00%  
+pricing.py        23   23  100.00%   16     16  100.00%   100.00%  
+TOTAL             50   50  100.00%   26     26  100.00%   100.00%
+
+== evidence/05_coverage/expanded_suite_corrected.xml
+file           stmts  hit    stmt%   br br hit  branch%  combined  missed branch outcomes
+__init__.py        0    0     n/a     0      0     n/a       n/a   
+orders.py         27   27  100.00%   10     10  100.00%   100.00%  
+pricing.py        23   23  100.00%   16     16  100.00%   100.00%  
+TOTAL             50   50  100.00%   26     26  100.00%   100.00%
+

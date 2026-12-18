@@ -1,0 +1,77 @@
+....................................FFF....F............................ [ 51%]
+...................................................................      [100%]
+=================================== FAILURES ===================================
+___________________ test_cancel_placed_order_restores_stock ____________________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8edebbdac0>
+
+    @pytest.mark.req('LC-1', 'LC-3')
+    def test_cancel_placed_order_restores_stock(placed):
+        placed.cancel('O1')
+        assert placed.orders['O1']['status'] == 'CANCELLED'
+>       assert placed.stock['BOOK'] == INITIAL_STOCK['BOOK']
+E       assert 6 == 10
+
+tests/test_orders.py:153: AssertionError
+________________ test_cancel_restores_only_that_orders_quantity ________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f8edebbee40>
+
+    @pytest.mark.req('LC-3')
+    def test_cancel_restores_only_that_orders_quantity(shop):
+        shop.place('O1', 'BOOK', 2, 1000)
+        shop.place('O2', 'BOOK', 5, 1000)
+        shop.cancel('O2')
+>       assert shop.stock['BOOK'] == 8
+E       assert -2 == 8
+
+tests/test_orders.py:161: AssertionError
+___________________ test_restored_stock_can_be_ordered_again ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f8edebbedb0>
+
+    @pytest.mark.req('LC-3', 'OR-5')
+    def test_restored_stock_can_be_ordered_again(shop):
+        shop.place('O1', 'PEN', 3, 100)
+        shop.cancel('O1')
+>       shop.place('O2', 'PEN', 3, 100)     # exactly the restored stock
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_orders.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f8edebbedb0>, order_id = 'O2'
+sku = 'PEN', quantity = 3, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity > self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+_____________ test_stock_restored_exactly_once_on_repeated_cancel ______________
+
+placed = <bookstore.orders.Bookstore object at 0x7f8edebbf380>
+
+    @pytest.mark.req('LC-3', 'LC-4')
+    def test_stock_restored_exactly_once_on_repeated_cancel(placed):
+        placed.cancel('O1')
+        with pytest.raises(ValueError):
+            placed.cancel('O1')
+>       assert placed.stock['BOOK'] == INITIAL_STOCK['BOOK']
+E       assert 6 == 10
+
+tests/test_orders.py:196: AssertionError
+--------------- generated xml file: /tmp/mut_ihx5d2k_/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_cancel_placed_order_restores_stock - assert...
+FAILED tests/test_orders.py::test_cancel_restores_only_that_orders_quantity
+FAILED tests/test_orders.py::test_restored_stock_can_be_ordered_again - Value...
+FAILED tests/test_orders.py::test_stock_restored_exactly_once_on_repeated_cancel
+4 failed, 135 passed in 0.12s

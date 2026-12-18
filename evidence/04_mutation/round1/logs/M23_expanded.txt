@@ -1,0 +1,36 @@
+.................F........F............................................. [ 51%]
+...................................................................      [100%]
+=================================== FAILURES ===================================
+____ test_invalid_order_is_rejected_without_side_effects[OR-4 unit price 0] ____
+
+shop = <bookstore.orders.Bookstore object at 0x7fc4670acad0>, sku = 'BOOK'
+qty = 1, price = 0
+
+    @pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+    @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
+    def test_invalid_order_is_rejected_without_side_effects(shop, sku, qty, price):
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:107: Failed
+__ test_invalid_order_after_valid_one_keeps_existing_state[OR-4 unit price 0] __
+
+placed = <bookstore.orders.Bookstore object at 0x7fc46726f350>, sku = 'BOOK'
+qty = 1, price = 0
+
+    @pytest.mark.req('OR-2', 'OR-3', 'OR-4', 'OR-5', 'OR-6')
+    @pytest.mark.parametrize('sku, qty, price', INVALID_ORDERS)
+    def test_invalid_order_after_valid_one_keeps_existing_state(placed, sku, qty, price):
+        before = snapshot(placed)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:116: Failed
+--------------- generated xml file: /tmp/mut_3mcc23o5/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_invalid_order_is_rejected_without_side_effects[OR-4 unit price 0]
+FAILED tests/test_orders.py::test_invalid_order_after_valid_one_keeps_existing_state[OR-4 unit price 0]
+2 failed, 137 passed in 0.11s

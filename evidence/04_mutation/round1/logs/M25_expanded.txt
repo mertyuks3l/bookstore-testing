@@ -1,0 +1,153 @@
+.....F...FF.F.........................F................................. [ 51%]
+...................................................................      [100%]
+=================================== FAILURES ===================================
+________ test_stored_total_matches_pricing_rules[10-1500-flags3-15000] _________
+
+shop = <bookstore.orders.Bookstore object at 0x7f6a9529bc80>, qty = 10
+price = 1500, flags = {}, expected_total = 15000
+
+    @pytest.mark.req('OR-7', 'PR-6')
+    @pytest.mark.parametrize('qty, price, flags, expected_total', [
+        (1, 1, {}, 1001),                                          # minimum valid values
+        (3, 1000, {'coupon': True, 'express': True}, 4350),
+        (5, 2000, {'premium': True}, 9000),                        # subtotal 10,000 -> 15%
+        (10, 1500, {}, 15000),                                     # free shipping
+        (4, 2500, {'premium': True, 'coupon': True}, 9000),
+    ])
+    def test_stored_total_matches_pricing_rules(shop, qty, price, flags, expected_total):
+>       shop.place('O1', 'BOOK', qty, price, **flags)
+
+tests/test_orders.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f6a9529bc80>, order_id = 'O1'
+sku = 'BOOK', quantity = 10, unit_price = 1500, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+___________ test_quantity_up_to_available_stock_is_accepted[BOOK-10] ___________
+
+shop = <bookstore.orders.Bookstore object at 0x7f6a9512e4e0>, sku = 'BOOK'
+qty = 10
+
+    @pytest.mark.req('OR-5', 'OR-7')
+    @pytest.mark.parametrize('sku, qty', [('BOOK', 9), ('BOOK', 10), ('PEN', 3), ('PEN', 1)])
+    def test_quantity_up_to_available_stock_is_accepted(shop, sku, qty):
+>       shop.place('O1', sku, qty, 100)
+
+tests/test_orders.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f6a9512e4e0>, order_id = 'O1'
+sku = 'BOOK', quantity = 10, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+____________ test_quantity_up_to_available_stock_is_accepted[PEN-3] ____________
+
+shop = <bookstore.orders.Bookstore object at 0x7f6a952ea450>, sku = 'PEN'
+qty = 3
+
+    @pytest.mark.req('OR-5', 'OR-7')
+    @pytest.mark.parametrize('sku, qty', [('BOOK', 9), ('BOOK', 10), ('PEN', 3), ('PEN', 1)])
+    def test_quantity_up_to_available_stock_is_accepted(shop, sku, qty):
+>       shop.place('O1', sku, qty, 100)
+
+tests/test_orders.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f6a952ea450>, order_id = 'O1'
+sku = 'PEN', quantity = 3, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+________ test_ordering_exact_stock_empties_it_and_blocks_further_orders ________
+
+shop = <bookstore.orders.Bookstore object at 0x7f6a952ea5a0>
+
+    @pytest.mark.req('OR-5')
+    def test_ordering_exact_stock_empties_it_and_blocks_further_orders(shop):
+>       shop.place('O1', 'PEN', 3, 100)
+
+tests/test_orders.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f6a952ea5a0>, order_id = 'O1'
+sku = 'PEN', quantity = 3, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+___________________ test_restored_stock_can_be_ordered_again ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f6a952ebb30>
+
+    @pytest.mark.req('LC-3', 'OR-5')
+    def test_restored_stock_can_be_ordered_again(shop):
+>       shop.place('O1', 'PEN', 3, 100)
+
+tests/test_orders.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f6a952ebb30>, order_id = 'O1'
+sku = 'PEN', quantity = 3, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+--------------- generated xml file: /tmp/mut_s34lp3rx/junit.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[10-1500-flags3-15000]
+FAILED tests/test_orders.py::test_quantity_up_to_available_stock_is_accepted[BOOK-10]
+FAILED tests/test_orders.py::test_quantity_up_to_available_stock_is_accepted[PEN-3]
+FAILED tests/test_orders.py::test_ordering_exact_stock_empties_it_and_blocks_further_orders
+FAILED tests/test_orders.py::test_restored_stock_can_be_ordered_again - Value...
+5 failed, 134 passed in 0.12s

@@ -1,0 +1,16 @@
+....FFF..FF.F.........................F.F...F........................... [ 51%]
+..................F.....F............................F.............      [100%]
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[5-2000-flags2-9000]
+FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[10-1500-flags3-15000]
+FAILED tests/test_orders.py::test_stored_total_matches_pricing_rules[4-2500-flags4-9000]
+FAILED tests/test_orders.py::test_quantity_up_to_available_stock_is_accepted[BOOK-10]
+FAILED tests/test_orders.py::test_quantity_up_to_available_stock_is_accepted[PEN-3]
+FAILED tests/test_orders.py::test_ordering_exact_stock_empties_it_and_blocks_further_orders
+FAILED tests/test_orders.py::test_restored_stock_can_be_ordered_again - Value...
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[shipped-cancel-SHIPPED]
+FAILED tests/test_orders.py::test_cancelling_shipped_order_does_not_restore_stock
+FAILED tests/test_pricing.py::test_premium_discount_threshold_boundaries[10000-15]
+FAILED tests/test_pricing.py::test_premium_and_coupon_do_not_stack[10000-15]
+FAILED tests/test_pricing.py::test_order_total_examples[10000-True-False-False-9000]
+12 failed, 127 passed in 0.10s
