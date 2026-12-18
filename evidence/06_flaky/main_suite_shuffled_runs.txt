@@ -1,0 +1,11 @@
+144 tests collected; running the whole suite in 10 shuffled orders
+seed  1: first=test_non_premium_discount_ignores_threshold[10001] result: 144 passed in 0.10s
+seed  2: first=test_discount_rate_accepts_zero_subtotal[True-True result: 144 passed in 0.11s
+seed  3: first=test_order_total_rejects_negative_subtotal[False-F result: 144 passed in 0.10s
+seed  4: first=test_discount_rate_rejects_negative_subtotal[False result: 144 passed in 0.10s
+seed  5: first=test_order_total_rejects_negative_subtotal[False-T result: 144 passed in 0.10s
+seed  6: first=test_discount_amount_is_rounded_down[10003-True-Fa result: 144 passed in 0.10s
+seed  7: first=test_invalid_order_after_valid_one_keeps_existing_ result: 144 passed in 0.10s
+seed  8: first=test_invalid_transition_raises_and_changes_nothing result: 144 passed in 0.10s
+seed  9: first=test_discount_amount_is_rounded_down[10003-True-Fa result: 144 passed in 0.10s
+seed 10: first=test_premium_and_coupon_do_not_stack[10000-15]     result: 144 passed in 0.10s

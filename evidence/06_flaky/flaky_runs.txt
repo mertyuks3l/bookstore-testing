@@ -1,0 +1,26 @@
+== before: flaky_demo/unstable_before.py
+run  1 seed=1   PASS  order: test_new_shop_is_empty=PASSED, test_unknown_order_raises=PASSED, test_place_reserves_stock=PASSED
+run  2 seed=2   PASS  order: test_new_shop_is_empty=PASSED, test_unknown_order_raises=PASSED, test_place_reserves_stock=PASSED
+run  3 seed=3   PASS  order: test_new_shop_is_empty=PASSED, test_unknown_order_raises=PASSED, test_place_reserves_stock=PASSED
+run  4 seed=4   PASS  order: test_unknown_order_raises=PASSED, test_new_shop_is_empty=PASSED, test_place_reserves_stock=PASSED
+run  5 seed=5   FAIL  order: test_place_reserves_stock=PASSED, test_new_shop_is_empty=FAILED, test_unknown_order_raises=PASSED
+run  6 seed=6   PASS  order: test_new_shop_is_empty=PASSED, test_place_reserves_stock=PASSED, test_unknown_order_raises=PASSED
+run  7 seed=7   FAIL  order: test_unknown_order_raises=PASSED, test_place_reserves_stock=PASSED, test_new_shop_is_empty=FAILED
+run  8 seed=8   PASS  order: test_unknown_order_raises=PASSED, test_new_shop_is_empty=PASSED, test_place_reserves_stock=PASSED
+run  9 seed=9   FAIL  order: test_place_reserves_stock=PASSED, test_unknown_order_raises=PASSED, test_new_shop_is_empty=FAILED
+run 10 seed=10  PASS  order: test_new_shop_is_empty=PASSED, test_place_reserves_stock=PASSED, test_unknown_order_raises=PASSED
+before: 7/10 runs passed, 3/10 failed
+
+== after: flaky_demo/test_repaired_after.py
+run  1 seed=1   PASS  order: test_new_shop_is_empty=PASSED, test_unknown_order_raises=PASSED, test_place_reserves_stock=PASSED
+run  2 seed=2   PASS  order: test_new_shop_is_empty=PASSED, test_unknown_order_raises=PASSED, test_place_reserves_stock=PASSED
+run  3 seed=3   PASS  order: test_new_shop_is_empty=PASSED, test_unknown_order_raises=PASSED, test_place_reserves_stock=PASSED
+run  4 seed=4   PASS  order: test_unknown_order_raises=PASSED, test_new_shop_is_empty=PASSED, test_place_reserves_stock=PASSED
+run  5 seed=5   PASS  order: test_place_reserves_stock=PASSED, test_new_shop_is_empty=PASSED, test_unknown_order_raises=PASSED
+run  6 seed=6   PASS  order: test_new_shop_is_empty=PASSED, test_place_reserves_stock=PASSED, test_unknown_order_raises=PASSED
+run  7 seed=7   PASS  order: test_unknown_order_raises=PASSED, test_place_reserves_stock=PASSED, test_new_shop_is_empty=PASSED
+run  8 seed=8   PASS  order: test_unknown_order_raises=PASSED, test_new_shop_is_empty=PASSED, test_place_reserves_stock=PASSED
+run  9 seed=9   PASS  order: test_place_reserves_stock=PASSED, test_unknown_order_raises=PASSED, test_new_shop_is_empty=PASSED
+run 10 seed=10  PASS  order: test_new_shop_is_empty=PASSED, test_place_reserves_stock=PASSED, test_unknown_order_raises=PASSED
+after: 10/10 runs passed, 0/10 failed
+
