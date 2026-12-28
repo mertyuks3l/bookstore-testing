@@ -12,12 +12,14 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from collections import OrderedDict, defaultdict
 from pathlib import Path
 
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.style import WD_STYLE_TYPE
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor, Cm
@@ -43,7 +45,16 @@ TEAM = [
                      'Designed the mutants, ran the mutation experiment and the survivor analysis, '
                      'and built the flaky-test demonstration.'},
 ]
-REPO_URL = 'https://github.com/mertyuks3l/bookstore-testing (private)'
+COURSE = 'Software Testing'
+TERM = 'Fall 2026'
+DATE = 'December 2026'
+LOGO = ROOT / 'report' / 'assets' / 'mcbu_logo.png'
+REPO_URL = 'https://github.com/mertyuks3l/bookstore-testing'
+
+
+# Courier New has the same metrics as Liberation Mono, so pages break alike in
+# Word and in ONLYOFFICE/LibreOffice on Linux.
+MONO = 'Courier New'
 
 
 # ------------------------------------------------------------------- helpers --
@@ -60,6 +71,7 @@ def table(doc, header, rows, widths=None, font=8.5, mono_cols=()):
     t = doc.add_table(rows=1, cols=len(header))
     t.style = 'Table Grid'
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = not widths
     for i, h in enumerate(header):
         c = t.rows[0].cells[i]
         c.text = ''
@@ -74,13 +86,22 @@ def table(doc, header, rows, widths=None, font=8.5, mono_cols=()):
             r = cells[i].paragraphs[0].add_run(str(v))
             r.font.size = Pt(font)
             if i in mono_cols:
-                r.font.name = 'Consolas'
+                r.font.name = MONO
     # repeat header row on page breaks
     tr_pr = t.rows[0]._tr.get_or_add_trPr()
     el = OxmlElement('w:tblHeader')
     el.set(qn('w:val'), 'true')
     tr_pr.append(el)
+    for row in t.rows:                 # never split a row across two pages
+        row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+    if len(rows) <= 10:                # keep short tables together on one page
+        for row in t.rows[:-1]:
+            for c in row.cells:
+                for p in c.paragraphs:
+                    p.paragraph_format.keep_with_next = True
     if widths:
+        for i, w in enumerate(widths):
+            t.columns[i].width = Cm(w)
         for row in t.rows:
             for i, w in enumerate(widths):
                 row.cells[i].width = Cm(w)
@@ -93,6 +114,8 @@ def para(doc, text, bold_prefix=None, style=None):
     if bold_prefix:
         p.add_run(bold_prefix).bold = True
     p.add_run(text)
+    if text.endswith(':'):             # keep an introducing line with its table
+        p.paragraph_format.keep_with_next = True
     return p
 
 
@@ -104,7 +127,7 @@ def bullets(doc, items):
 def code(doc, text):
     p = doc.add_paragraph()
     r = p.add_run(text)
-    r.font.name = 'Consolas'
+    r.font.name = MONO
     r.font.size = Pt(8.5)
     p.paragraph_format.left_indent = Cm(0.5)
     return p
@@ -125,8 +148,162 @@ def pct(a, b):
     return f'{100 * a / b:.2f}%'
 
 
+# --------------------------------------------- title page, contents, footer --
+def field(parent, instruction, result):
+    """Append a Word field (begin / instruction / separate / result / end)."""
+    def run(child):
+        r = OxmlElement('w:r')
+        r.append(child)
+        parent.append(r)
+
+    def char(kind):
+        el = OxmlElement('w:fldChar')
+        el.set(qn('w:fldCharType'), kind)
+        run(el)
+
+    char('begin')
+    instr = OxmlElement('w:instrText')
+    instr.set(qn('xml:space'), 'preserve')
+    instr.text = f' {instruction} '
+    run(instr)
+    char('separate')
+    text = OxmlElement('w:t')
+    text.text = str(result)
+    run(text)
+    char('end')
+
+
+def centred(doc, text, size, bold=False, italic=False, before=0, after=6):
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(before)
+    p.paragraph_format.space_after = Pt(after)
+    r = p.add_run(text)
+    r.bold, r.italic, r.font.size = bold, italic, Pt(size)
+    return p
+
+
+def title_page(doc):
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(30)
+    p.add_run().add_picture(str(LOGO), width=Cm(6.5))
+    pic = p._p.find('.//' + qn('wp:docPr'))
+    pic.set('descr', 'Manisa Celal Bayar University logo')
+    centred(doc, COURSE.upper(), 14, bold=True, before=36)
+    centred(doc, TERM.upper(), 12, bold=True)
+    centred(doc, 'Online Bookstore', 26, bold=True, before=54, after=4)
+    centred(doc, 'Test Engineering Project Report', 18, bold=True)
+    centred(doc, 'Systematic test design, defect discovery, coverage, mutation analysis, '
+                 'CI and flaky tests', 11, italic=True, after=54)
+    for m in TEAM:
+        centred(doc, f"{m['name']} – {m['id']}", 13, italic=True)
+    centred(doc, f'Repository: {REPO_URL}', 10, before=54)
+    centred(doc, DATE, 11, italic=True, before=24)
+
+
+def contents_page(doc):
+    """Add the contents heading; fill_contents() adds the entries at the end."""
+    doc.add_paragraph('Table of Contents', style='TOC Heading').paragraph_format.page_break_before = True
+    right = doc.sections[0].page_width - doc.sections[0].left_margin - doc.sections[0].right_margin
+    for level in (1, 2):
+        st = doc.styles.add_style(f'toc {level}', WD_STYLE_TYPE.PARAGRAPH)
+        st.base_style = doc.styles['Normal']
+        st.font.bold = level == 1
+        st.paragraph_format.left_indent = Cm(0.6 * (level - 1))
+        st.paragraph_format.space_before = Pt(5 if level == 1 else 0)
+        st.paragraph_format.space_after = Pt(1)
+        st.paragraph_format.line_spacing = 1.0
+        st.paragraph_format.tab_stops.add_tab_stop(right, WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+    return doc.add_paragraph()
+
+
+def contents_headings(doc):
+    return [p for p in doc.paragraphs if p.style.name in ('Heading 1', 'Heading 2')]
+
+
+def fill_contents(doc, anchor, pages):
+    """Insert a real, updatable Word TOC field with its entries already filled in."""
+    entries = []
+    for i, h in enumerate(contents_headings(doc)):
+        name = f'_Toc{2026000 + i}'
+        start, end = OxmlElement('w:bookmarkStart'), OxmlElement('w:bookmarkEnd')
+        for el in (start, end):
+            el.set(qn('w:id'), str(1000 + i))
+        start.set(qn('w:name'), name)
+        h._p.insert(1 if h._p.pPr is not None else 0, start)
+        h._p.append(end)
+        p = anchor.insert_paragraph_before(style=f'toc {h.style.name[-1]}')
+        link = OxmlElement('w:hyperlink')
+        link.set(qn('w:anchor'), name)
+        link.set(qn('w:history'), '1')
+        text_run = p.add_run(h.text + '\t')._r
+        link.append(text_run)
+        field(link, f'PAGEREF {name} \\h', pages[i] if pages else '')
+        p._p.append(link)
+        entries.append(p)
+
+    def marker(kind, instruction=None):
+        r = OxmlElement('w:r')
+        el = OxmlElement('w:fldChar' if kind else 'w:instrText')
+        if kind:
+            el.set(qn('w:fldCharType'), kind)
+        else:
+            el.set(qn('xml:space'), 'preserve')
+            el.text = instruction
+        r.append(el)
+        return r
+    for offset, r in enumerate([marker('begin'), marker(None, ' TOC \\o "1-2" \\h \\z \\u '), marker('separate')]):
+        entries[0]._p.insert(1 + offset, r)
+    anchor._p.append(marker('end'))
+
+
+def footer(doc):
+    sec = doc.sections[0]
+    sec.different_first_page_header_footer = True      # no number on the title page
+    p = sec.footer.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    field(p._p, 'PAGE', '')
+
+
+X2T = Path('/opt/onlyoffice/desktopeditors/converter/x2t')
+X2T_FONTS = Path.home() / '.local/share/onlyoffice/desktopeditors/data/fonts'
+
+
+def heading_pages(docx_path, headings):
+    """Render the report with ONLYOFFICE and return the page of each heading.
+
+    Returns None when the converter is not available; the contents page then
+    needs "Update field" in the word processor.
+    """
+    if not (X2T.exists() and (X2T_FONTS / 'AllFonts.js').exists()):
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        pdf, job = Path(tmp) / 'out.pdf', Path(tmp) / 'job.xml'
+        job.write_text(
+            '<?xml version="1.0" encoding="utf-8"?><TaskQueueDataConvert>'
+            f'<m_sFileFrom>{docx_path}</m_sFileFrom><m_sFileTo>{pdf}</m_sFileTo><m_nFormatTo>513</m_nFormatTo>'
+            f'<m_sAllFontsPath>{X2T_FONTS}/AllFonts.js</m_sAllFontsPath><m_sFontDir>{X2T_FONTS}</m_sFontDir>'
+            f'<m_sTempDir>{tmp}</m_sTempDir></TaskQueueDataConvert>')
+        try:
+            subprocess.run([str(X2T), str(job)], check=True, capture_output=True, timeout=120)
+            text = subprocess.run(['pdftotext', '-layout', str(pdf), '-'], check=True,
+                                  capture_output=True, text=True).stdout
+        except (OSError, subprocess.SubprocessError):
+            return None
+    norm = [[' '.join(line.split()) for line in page.splitlines()] for page in text.split('\f')]
+    found, page = [], 2                                 # skip title page and contents
+    for h in headings:
+        key = ' '.join(h.split())[:45]
+        page = next((n for n in range(page, len(norm)) if any(x.startswith(key) for x in norm[n])), None)
+        if page is None:
+            return None
+        found.append(page + 1)
+    return found
+
+
 # ---------------------------------------------------------------- the report --
-def build():
+def build(pages=None):
     doc = Document()
     st = doc.styles['Normal']
     st.font.name = 'Calibri'
@@ -135,23 +312,10 @@ def build():
         s.left_margin = s.right_margin = Cm(2.2)
         s.top_margin = s.bottom_margin = Cm(2.0)
 
-    # --- title page ---------------------------------------------------------
-    t = doc.add_paragraph()
-    t.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = t.add_run('Online Bookstore\nTest Engineering Project Report')
-    r.bold = True
-    r.font.size = Pt(22)
-    t = doc.add_paragraph()
-    t.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    t.add_run('Systematic test design, defect discovery, coverage, mutation analysis, CI and flaky tests').italic = True
-    doc.add_paragraph()
-    table(doc, ['Name', 'Student ID'], [[m['name'], m['id']] for m in TEAM], font=10)
-    para(doc, REPO_URL, 'Repository: ')
-    env = (EV / '01_baseline' / 'environment.txt').read_text().split('\n')[0]
-    para(doc, f'{env}, pytest 8.4.2, pytest-cov 7.1.0, coverage.py 7.18.0, Linux (local); '
-              'GitHub Actions ubuntu-latest with Python 3.12 (CI).', 'Environment: ')
-
-    doc.add_heading('Contribution statement', level=2)
+    footer(doc)
+    title_page(doc)
+    toc_anchor = contents_page(doc)
+    doc.add_heading('Contribution statement', level=1).paragraph_format.page_break_before = True
     for m in TEAM:
         para(doc, f" {m['contribution']}", f"{m['name']}:")
     para(doc, 'Both members reviewed each other\'s test designs and tests, agreed the requirement '
@@ -168,6 +332,10 @@ def build():
               'in its own Git commit. Coverage and a controlled mutation experiment measured the '
               'effectiveness of the starter suite and the expanded suite. All numbers in this '
               'report are read by report/build_report.py from the files in evidence/.')
+
+    env = (EV / '01_baseline' / 'environment.txt').read_text().split('\n')[0]
+    para(doc, f'{env}, pytest 8.4.2, pytest-cov 7.1.0, coverage.py 7.18.0, Linux (local); '
+              'GitHub Actions ubuntu-latest with Python 3.12 (CI).', 'Environment: ')
 
     doc.add_heading('1.1 Requirement identifiers', level=2)
     reqs = [
@@ -421,13 +589,13 @@ def build():
                      short(r1[mid]['expanded_outcome']) + (f" ({r1[mid]['expanded_killing_tests']})" if r1[mid]['expanded_outcome'] == 'killed' else ''),
                      short(r['expanded_outcome']) + (f" ({r['expanded_killing_tests']})" if r['expanded_outcome'] == 'killed' else ''),
                      ex])
-    para(doc, 'K = killed (number of killing tests), S = survived, EQ = equivalent. "Expanded R1" is the '
-              'Phase-A suite; "Expanded R2" adds the tests designed for the round-1 survivor. The full list of '
+    para(doc, 'K = killed (number of killing tests), S = survived, EQ = equivalent. "Exp. R1" is the expanded '
+              'Phase-A suite; "Exp. R2" adds the tests designed for the round-1 survivor. The full list of '
               'killing tests per mutant is in evidence/04_mutation/round*/results.md and results.csv; '
               'the per-run pytest output is in the logs/ folders.')
-    table(doc, ['ID', 'File:line', 'Original', 'Mutated', 'Operator', 'Starter', 'Expanded R1', 'Expanded R2',
+    table(doc, ['ID', 'File:line', 'Original', 'Mutated', 'Operator', 'Starter', 'Exp. R1', 'Exp. R2',
                 'Example killing test (R2)'], rows, font=6.5, mono_cols=(2, 3),
-          widths=[0.8, 1.6, 2.9, 2.9, 1.5, 1.1, 1.2, 1.2, 3.4])
+          widths=[1.0, 1.8, 3.1, 3.1, 1.7, 1.1, 1.1, 1.1, 3.0])
 
     def score(rows_, suite):
         o = [r[f'{suite}_outcome'] for r in rows_.values()]
@@ -440,7 +608,7 @@ def build():
         k, s, e, i, t = score(rows_, suite)
         srows.append([label, k, s, e, i, t, f'{k}/({k}+{s}) = {100 * k / (k + s):.2f}%'])
     table(doc, ['Suite', 'Killed', 'Survived (non-eq.)', 'Equivalent', 'Invalid', 'Timeout', 'Mutation score'],
-          srows, widths=[4.2, 1.4, 2.4, 1.8, 1.4, 1.4, 4.0])
+          srows, widths=[4.0, 1.3, 2.4, 1.9, 1.4, 1.7, 3.9])
 
     doc.add_heading('6.1 Equivalent mutants', level=2)
     for mid, r in r2.items():
@@ -580,12 +748,28 @@ def build():
         ['evidence/06_flaky', 'flaky demo runs before/after; whole suite in 10 shuffled orders'],
         ['evidence/07_final', 'final pytest -v, coverage, traceability.csv'],
         ['evidence/08_ci', 'CI run links and logs'],
-    ], widths=[4.5, 12], font=8.5)
+    ], widths=[5.3, 11.2], font=8.5)
 
+    headings = [h.text for h in contents_headings(doc)]
+    fill_contents(doc, toc_anchor, pages)
+    zoom = doc.settings.element.find(qn('w:zoom'))
+    if zoom is not None:               # python-docx's template omits this required attribute
+        zoom.set(qn('w:percent'), '100')
     out = ROOT / 'report' / 'Bookstore_Test_Report.docx'
     doc.save(out)
+    return out, headings
+
+
+def main():
+    out, headings = build()                             # pass 1: find the page numbers
+    pages = heading_pages(out, headings)
+    if pages:
+        build(pages)                                    # pass 2: write them into the contents
+    else:
+        print('page numbers not computed: open the report, right-click the table of contents '
+              'and choose "Update field"')
     print(f'wrote {out}')
 
 
 if __name__ == '__main__':
-    build()
+    main()
